@@ -1,27 +1,34 @@
 {
-  "name": "clone_disneyplus",
+  "name": "pixel-kingdom",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "description": "Fantasy streaming landing page inspired by classic 16-bit adventures, built with HTML, SCSS, JavaScript and Gulp.",
   "scripts": {
     "dev": "gulp watch",
-    "build": "gulp",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "gulp"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/therealherick/clone_disneyplus.git"
+    "url": "git+https://github.com/herick-gomes/clone_disneyplus.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "frontend",
+    "html",
+    "scss",
+    "javascript",
+    "gulp",
+    "responsive-design",
+    "pixel-art",
+    "landing-page",
+    "portfolio-project"
+  ],
+  "author": "Herick Gomes",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/therealherick/clone_disneyplus/issues"
+    "url": "https://github.com/herick-gomes/clone_disneyplus/issues"
   },
-  "homepage": "https://github.com/therealherick/clone_disneyplus#readme",
-  "description": "",
+  "homepage": "https://github.com/herick-gomes/clone_disneyplus#readme",
   "devDependencies": {
-    "gulp-dart-sass": "^1.1.0",
-    "gulp-imagemin": "^7.1.0",
     "gulp-sass": "^5.1.0",
     "sass": "^1.93.2"
   },

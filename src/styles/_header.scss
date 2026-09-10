@@ -1,62 +1,229 @@
 @use 'variaveis';
 
 .header {
-    position: sticky;
+    position: fixed;
+    z-index: 100;
+
     top: 0;
     left: 0;
-    background-color: variaveis.$corDeFundo;
-    transition: background-color .5s ease;
-    z-index: 1;
+
+    width: 100%;
+
+    border-bottom: 1px solid variaveis.$kingdomBorderSoft;
+
+    background: rgba(8, 11, 24, 0.92);
+
+    backdrop-filter: blur(16px);
+
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        backdrop-filter 0.35s ease;
 
     &--is-hidden {
-        background-color: transparent;
+        border-bottom-color: transparent;
 
-        .header {
-            &__logo, &__links__item:first-child {
-                opacity: 0;
-                visibility: hidden;
+        background: linear-gradient(180deg,
+                rgba(8, 11, 24, 0.82) 0%,
+                rgba(8, 11, 24, 0) 100%);
+
+        backdrop-filter: blur(0);
+    }
+
+    &__container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 32px;
+
+        width: min(1180px, calc(100% - 48px));
+
+        min-height: 78px;
+
+        margin: 0 auto;
+    }
+
+    &__brand {
+        display: flex;
+        align-items: center;
+
+        gap: 11px;
+
+        color: variaveis.$kingdomCream;
+
+        text-decoration: none;
+
+        &__crest {
+            display: grid;
+            place-items: center;
+
+            width: 42px;
+            height: 42px;
+
+            border:
+                2px solid variaveis.$kingdomGold;
+
+            background:
+                linear-gradient(135deg,
+                    variaveis.$kingdomPurpleDark,
+                    variaveis.$kingdomPurple );
+
+            color: variaveis.$kingdomGoldSoft;
+
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+
+            box-shadow:
+                4px 4px 0 rgba(0, 0, 0, 0.35),
+                inset 0 0 0 2px rgba(255, 255, 255, 0.06);
+
+            image-rendering: pixelated;
+        }
+
+        &__text {
+            display: flex;
+            flex-direction: column;
+
+            gap: 2px;
+
+            strong {
+                color: variaveis.$kingdomCream;
+
+                font-size: 13px;
+                font-weight: 700;
+
+                letter-spacing: 1.6px;
+            }
+
+            small {
+                color: variaveis.$kingdomMuted;
+
+                font-size: 9px;
+
+                letter-spacing: 0.6px;
             }
         }
     }
 
-    &__container {
-        padding: 8px 36px;
+    &__navigation {
         display: flex;
-        justify-content: space-between;
+        align-items: center;
 
-        @media (max-width: 768px) {
-            padding: 0 12px 0 20px;
+        gap: 30px;
+
+        margin-left: auto;
+
+        a {
+            position: relative;
+
+            color: variaveis.$kingdomMuted;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            letter-spacing: 0.8px;
+            text-decoration: none;
+            text-transform: uppercase;
+
+            transition: color 0.2s ease;
+
+            &::after {
+                content: '';
+
+                position: absolute;
+
+                right: 0;
+                bottom: -8px;
+                left: 0;
+
+                height: 2px;
+
+                transform: scaleX(0);
+
+                background: variaveis.$kingdomGold;
+
+                transition: transform 0.2s ease;
+
+                transform-origin: left;
+            }
+
+            &:hover {
+                color: variaveis.$kingdomCream;
+
+                &::after {
+                    transform: scaleX(1);
+                }
+            }
         }
     }
 
-    &__logo {
-        max-width: 80px;
-        width: 100%;
-        margin: 5px;
-        transition: opacity .5s ease;
+    &__enter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
 
-        @media (max-width: 768px) {
-            max-width: 64px;
+        min-height: 40px;
+
+        padding: 0 16px;
+
+        border:
+            1px solid variaveis.$kingdomGold;
+
+        background: rgba(246, 196, 83, 0.08);
+
+        color: variaveis.$kingdomGoldSoft;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 0.9px;
+        text-decoration: none;
+        text-transform: uppercase;
+
+        box-shadow:
+            3px 3px 0 rgba(0, 0, 0, 0.32);
+
+        transition:
+            transform 0.2s ease,
+            background-color 0.2s ease,
+            color 0.2s ease;
+
+        &:hover {
+            transform: translate(-1px, -1px);
+
+            background: variaveis.$kingdomGold;
+
+            color: variaveis.$kingdomNight;
         }
     }
 
-    &__links {
-        display: flex;
+    @media (max-width: 850px) {
+        &__container {
+            width: min(100% - 32px, 1180px);
 
-        &__item {
-            margin: 5px;
-            transition: opacity .5s ease;
+            min-height: 68px;
+        }
+
+        &__navigation {
+            display: none;
         }
     }
 
-    .button {
-        height: 50px;
+    @media (max-width: 520px) {
+        &__brand {
+            &__text {
+                display: none;
+            }
+        }
 
-        @media (max-width: 768px) {
-            font-size: 13px;
-            padding: 8px 11px;
-            height: 40px;
-            letter-spacing: 0;
+        &__enter {
+            min-height: 36px;
+
+            padding: 0 12px;
+
+            font-size: 9px;
         }
     }
 }

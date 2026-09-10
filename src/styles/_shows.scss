@@ -1,59 +1,738 @@
 @use 'variaveis';
 
+@keyframes realmGlow {
+
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+}
+
 .shows {
-    padding: 2vw 5.6vw;
-    min-height: 50vw;
+    position: relative;
 
-    &__list {
-        margin-top: 44px;
-        display: none;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 24px;
+    padding:
+        110px max(24px, calc((100vw - 1180px) / 2)) 120px;
 
-        @media (max-width: 768px) {
-            grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 15% 10%,
+            rgba(109, 93, 252, 0.13),
+            transparent 25%),
+        radial-gradient(circle at 85% 80%,
+            rgba(52, 211, 153, 0.08),
+            transparent 28%),
+        variaveis.$kingdomNight;
+
+    &::before {
+        content: '';
+
+        position: absolute;
+
+        top: 0;
+        right: 0;
+        left: 0;
+
+        height: 1px;
+
+        background:
+            linear-gradient(90deg,
+                transparent,
+                variaveis.$kingdomBorder,
+                transparent);
+    }
+
+    &__heading {
+        max-width: 680px;
+
+        margin: 0 auto 50px;
+
+        text-align: center;
+    }
+
+    &__eyebrow {
+        margin-bottom: 14px;
+
+        color: variaveis.$kingdomGold;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 2px;
+    }
+
+    &__title {
+        margin-bottom: 18px;
+
+        color: variaveis.$kingdomCream;
+
+        font-size:
+            clamp(38px,
+                4vw,
+                58px);
+
+        line-height: 1;
+
+        letter-spacing: -1.5px;
+
+        span {
+            color: variaveis.$kingdomGoldSoft;
+
+            text-shadow:
+                3px 3px 0 rgba(109, 93, 252, 0.28);
         }
+    }
 
-        &--is-active {
-            display: grid;
-        }
+    &__description {
+        color: variaveis.$kingdomMuted;
 
-        &__item {
-            img {
-                max-width: 100%;
-                border-radius: 4px;
-            }
-        }
+        font-size: 15px;
+
+        line-height: 1.7;
     }
 
     &__tabs {
         display: flex;
         justify-content: center;
 
-        @media (max-width: 768px) {
-            white-space: nowrap;
-            overflow-x: scroll;
-            padding-left: 20px;
-        }
+        gap: 8px;
+
+        width: fit-content;
+
+        margin: 0 auto 42px;
+
+        padding: 6px;
+
+        border:
+            1px solid variaveis.$kingdomBorderSoft;
+
+        background:
+            rgba(17, 22, 43, 0.68);
+
+        box-shadow:
+            6px 6px 0 rgba(0, 0, 0, 0.22);
 
         &__button {
-            color: variaveis.$corTextoSecundario;
-            font-size: 20px;
-            border: none;
-            padding-bottom: 5px;
-            background: none;
+            position: relative;
+
+            min-height: 42px;
+
+            padding: 0 18px;
+
+            border: 1px solid transparent;
+
+            background: transparent;
+
+            color: variaveis.$kingdomMuted;
+
+            font-size: 10px;
+            font-weight: 700;
+
+            letter-spacing: 0.8px;
+
             text-transform: uppercase;
-            margin: 0 1vw;
+
             cursor: pointer;
-            border-bottom: 5px solid transparent;
+
+            transition:
+                color 0.2s ease,
+                background-color 0.2s ease,
+                border-color 0.2s ease;
+
+            &:hover {
+                color: variaveis.$kingdomCream;
+            }
 
             &--is-active {
-                border-color: variaveis.$corTextoSecundario;
+                border-color:
+                    variaveis.$kingdomBorder;
+
+                background:
+                    rgba(109, 93, 252, 0.16);
+
+                color:
+                    variaveis.$kingdomGoldSoft;
+
+                box-shadow:
+                    inset 0 -2px 0 rgba(246, 196, 83, 0.18);
+            }
+        }
+    }
+
+    &__list {
+        display: none;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 22px;
+
+        &--is-active {
+            display: grid;
+        }
+
+        &__item {
+            min-width: 0;
+        }
+    }
+
+    @media (max-width: 900px) {
+        &__list {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 680px) {
+        padding-top: 85px;
+        padding-bottom: 90px;
+
+        &__tabs {
+            justify-content: flex-start;
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            &::-webkit-scrollbar {
+                display: none;
             }
 
-            @media (max-width: 768px) {
-                font-size: 16px;
+            &__button {
+                flex: 0 0 auto;
+
+                padding: 0 14px;
+
+                font-size: 9px;
             }
+        }
+
+        &__list {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+.realm-card {
+    position: relative;
+
+    height: 100%;
+
+    overflow: hidden;
+
+    border:
+        1px solid variaveis.$kingdomBorderSoft;
+
+    background:
+        rgba(17, 22, 43, 0.8);
+
+    box-shadow:
+        8px 8px 0 rgba(0, 0, 0, 0.24);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+
+    cursor: pointer;
+
+    &:hover {
+        transform:
+            translate(-3px, -3px);
+
+        border-color:
+            variaveis.$kingdomBorder;
+
+        box-shadow:
+            11px 11px 0 rgba(0, 0, 0, 0.28);
+
+        .realm-card__action {
+            color:
+                variaveis.$kingdomGoldSoft;
+
+            strong {
+                transform:
+                    translateX(4px);
+            }
+        }
+
+        .realm-card__orb {
+            transform:
+                translateY(-2px) scale(1.06);
+        }
+
+        .realm-card__tower {
+            transform:
+                translateX(-50%) translateY(-3px);
+        }
+    }
+
+    &__scene {
+        position: relative;
+
+        height: 210px;
+
+        overflow: hidden;
+
+        border-bottom:
+            1px solid variaveis.$kingdomBorderSoft;
+
+        background:
+            linear-gradient(180deg,
+                #171b40,
+                #25205a 55%,
+                #16172c);
+
+        image-rendering: pixelated;
+    }
+
+    &__stars {
+        position: absolute;
+
+        top: 28px;
+        left: 18%;
+
+        width: 4px;
+        height: 4px;
+
+        background:
+            variaveis.$kingdomCream;
+
+        box-shadow:
+            48px 18px 0 rgba(255, 247, 214, 0.7),
+            98px -8px 0 rgba(255, 247, 214, 0.9),
+            157px 20px 0 rgba(255, 247, 214, 0.5),
+            207px -4px 0 rgba(255, 247, 214, 0.8),
+            254px 26px 0 rgba(255, 247, 214, 0.6);
+
+        animation:
+            realmGlow 2.4s steps(2, end) infinite;
+    }
+
+    &__orb {
+        position: absolute;
+
+        top: 31px;
+        right: 35px;
+
+        width: 48px;
+        height: 48px;
+
+        border:
+            3px solid rgba(255, 255, 255, 0.1);
+
+        border-radius: 50%;
+
+        background:
+            variaveis.$kingdomGoldSoft;
+
+        box-shadow:
+            0 0 22px rgba(246, 196, 83, 0.26);
+
+        transition:
+            transform 0.25s ease;
+    }
+
+    &__mountain {
+        position: absolute;
+
+        right: -5%;
+        bottom: 36px;
+
+        display: block;
+
+        width: 75%;
+        height: 100px;
+
+        clip-path:
+            polygon(0 100%,
+                18% 54%,
+                30% 70%,
+                49% 18%,
+                66% 64%,
+                80% 38%,
+                100% 100%);
+
+        &--back {
+            right: 20%;
+            bottom: 42px;
+
+            opacity: 0.5;
+
+            background: #5c55a5;
+        }
+
+        &--front {
+            background: #292b53;
+        }
+    }
+
+    &__tower {
+        position: absolute;
+
+        bottom: 35px;
+        left: 52%;
+
+        display: block;
+
+        width: 38px;
+        height: 86px;
+
+        transform:
+            translateX(-50%);
+
+        background:
+            #181a35;
+
+        box-shadow:
+            -17px 21px 0 -5px #181a35,
+            17px 29px 0 -5px #181a35;
+
+        transition:
+            transform 0.25s ease;
+
+        &::before {
+            content: '';
+
+            position: absolute;
+
+            top: -20px;
+            left: 0;
+
+            width: 38px;
+            height: 22px;
+
+            clip-path:
+                polygon(50% 0,
+                    100% 100%,
+                    0 100%);
+
+            background:
+                #10122a;
+        }
+
+        &::after {
+            content: '';
+
+            position: absolute;
+
+            top: 27px;
+            left: 15px;
+
+            width: 8px;
+            height: 16px;
+
+            background:
+                variaveis.$kingdomGold;
+
+            box-shadow:
+                0 0 9px rgba(246, 196, 83, 0.55);
+        }
+    }
+
+    &__ground {
+        position: absolute;
+
+        right: 0;
+        bottom: 0;
+        left: 0;
+
+        height: 44px;
+
+        border-top:
+            4px solid rgba(52, 211, 153, 0.12);
+
+        background:
+            #0d2024;
+    }
+
+    &__content {
+        padding: 22px 22px 24px;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 12px;
+
+        margin-bottom: 13px;
+
+        span {
+            color:
+                variaveis.$kingdomGold;
+
+            font-size: 8px;
+            font-weight: 700;
+
+            letter-spacing: 1.2px;
+        }
+
+        span:last-child {
+            padding: 5px 7px;
+
+            border:
+                1px solid variaveis.$kingdomBorderSoft;
+
+            background:
+                rgba(246, 196, 83, 0.05);
+
+            color:
+                variaveis.$kingdomMuted;
+        }
+    }
+
+    h3 {
+        margin-bottom: 10px;
+
+        color:
+            variaveis.$kingdomCream;
+
+        font-size: 21px;
+
+        letter-spacing: -0.4px;
+    }
+
+    p {
+        min-height: 68px;
+
+        color:
+            variaveis.$kingdomMuted;
+
+        font-size: 12px;
+
+        line-height: 1.6;
+    }
+
+    &__action {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        margin-top: 20px;
+        padding-top: 15px;
+
+        border-top:
+            1px solid variaveis.$kingdomBorderSoft;
+
+        color:
+            variaveis.$kingdomMuted;
+
+        font-size: 9px;
+        font-weight: 700;
+
+        letter-spacing: 1px;
+
+        text-transform: uppercase;
+
+        transition:
+            color 0.2s ease;
+
+        strong {
+            color:
+                variaveis.$kingdomGold;
+
+            font-size: 18px;
+
+            transition:
+                transform 0.2s ease;
+        }
+    }
+
+    &--forest {
+        .realm-card__scene {
+            background:
+                linear-gradient(180deg,
+                    #11253a,
+                    #174d47 58%,
+                    #0b2526);
+        }
+
+        .realm-card__orb {
+            background:
+                #b9f6c9;
+
+            box-shadow:
+                0 0 22px rgba(52, 211, 153, 0.3);
+        }
+
+        .realm-card__mountain--back {
+            background:
+                #28695b;
+        }
+
+        .realm-card__mountain--front {
+            background:
+                #164438;
+        }
+    }
+
+    &--crystal {
+        .realm-card__scene {
+            background:
+                linear-gradient(180deg,
+                    #171b45,
+                    #334a91 58%,
+                    #171b35);
+        }
+
+        .realm-card__orb {
+            background:
+                #c5f3ff;
+
+            box-shadow:
+                0 0 24px rgba(56, 189, 248, 0.42);
+        }
+
+        .realm-card__mountain--back {
+            background:
+                #546bb5;
+        }
+
+        .realm-card__mountain--front {
+            background:
+                #293f77;
+        }
+    }
+
+    &--ember {
+        .realm-card__scene {
+            background:
+                linear-gradient(180deg,
+                    #2a1428,
+                    #713040 58%,
+                    #27161e);
+        }
+
+        .realm-card__orb {
+            background:
+                #ffbe76;
+
+            box-shadow:
+                0 0 26px rgba(251, 113, 133, 0.38);
+        }
+
+        .realm-card__mountain--back {
+            background:
+                #93404d;
+        }
+
+        .realm-card__mountain--front {
+            background:
+                #542630;
+        }
+
+        .realm-card__ground {
+            border-top-color:
+                rgba(251, 113, 133, 0.2);
+
+            background:
+                #251217;
+        }
+    }
+
+    &--moon {
+        .realm-card__scene {
+            background:
+                linear-gradient(180deg,
+                    #11152c,
+                    #292654 58%,
+                    #111323);
+        }
+
+        .realm-card__orb {
+            background:
+                #f1edff;
+
+            box-shadow:
+                0 0 28px rgba(174, 184, 255, 0.3);
+        }
+
+        .realm-card__mountain--back {
+            background:
+                #494b7f;
+        }
+
+        .realm-card__mountain--front {
+            background:
+                #292b50;
+        }
+    }
+
+    &--ocean {
+        .realm-card__scene {
+            background:
+                linear-gradient(180deg,
+                    #0e2038,
+                    #14516b 58%,
+                    #0b2835);
+        }
+
+        .realm-card__orb {
+            background:
+                #9eeeff;
+
+            box-shadow:
+                0 0 25px rgba(56, 189, 248, 0.36);
+        }
+
+        .realm-card__mountain--back {
+            background:
+                #26708b;
+        }
+
+        .realm-card__mountain--front {
+            background:
+                #18485f;
+        }
+
+        .realm-card__ground {
+            background:
+                #092430;
+        }
+    }
+
+    &--sky {
+        .realm-card__scene {
+            background:
+                linear-gradient(180deg,
+                    #213b67,
+                    #6b74b7 58%,
+                    #34375d);
+        }
+
+        .realm-card__orb {
+            background:
+                #fff0b4;
+
+            box-shadow:
+                0 0 25px rgba(255, 231, 163, 0.4);
+        }
+
+        .realm-card__mountain--back {
+            background:
+                #777cba;
+        }
+
+        .realm-card__mountain--front {
+            background:
+                #4c5189;
+        }
+    }
+
+    @media (max-width: 680px) {
+        &__scene {
+            height: 230px;
+        }
+
+        p {
+            min-height: auto;
         }
     }
 }

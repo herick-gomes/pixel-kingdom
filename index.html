@@ -1,293 +1,1348 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clone Disney+</title>
+
+    <meta name="description"
+        content="Pixel Kingdom is a fantasy streaming experience inspired by classic 16-bit adventures.">
+
+    <title>Pixel Kingdom | Enter the Adventure</title>
+
     <link rel="stylesheet" href="dist/css/main.css">
 </head>
+
 <body>
-    <section class="hero">
-        <div class="hero__content">
-            <h1 class="hero__content__branding">
-                <img src="./dist/images/disneyplus.svg" alt="Disney+">
-            </h1>
-            <h3 class="title--small">
-                As melhores histórias em um só lugar.
-            </h3>
-            <p>
-                <a href="" class="link-text">Assinar o Disney+</a>
-                <br>
-                <span class="text">
-                    R$ 27,90/mês o R$ 279,90 à vista*
+    <header class="header header--is-hidden">
+        <div class="header__container">
+            <a href="#top" class="header__brand" aria-label="Pixel Kingdom home">
+                <span class="header__brand__crest">
+                    PK
                 </span>
-            </p>
-            <ul class="hero__content__combos">
-                <li class="hero__content__combos__combo">
-                    <img src="./dist/images/logos/disney_star_plus.png" alt="Disney+ - Star+ - Combo+">
-                    <button class="button">Assine Agora</button>
-                    <span class="text">R$ 45,90/mês*</span>
+
+                <span class="header__brand__text">
+                    <strong>PIXEL KINGDOM</strong>
+                    <small>Fantasy Streaming Realm</small>
+                </span>
+            </a>
+
+            <nav class="header__navigation">
+                <a href="#worlds">
+                    Worlds
+                </a>
+
+                <a href="#passes">
+                    Passes
+                </a>
+
+                <a href="#adventure">
+                    Adventure
+                </a>
+
+                <a href="#faq">
+                    Guild FAQ
+                </a>
+            </nav>
+
+            <a href="#passes" class="header__enter">
+                Enter Realm
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="top">
+            <div class="hero__scene" aria-hidden="true">
+                <div class="hero__moon">
+                    <span class="hero__moon__detail hero__moon__detail--one"></span>
+                    <span class="hero__moon__detail hero__moon__detail--two"></span>
+                    <span class="hero__moon__detail hero__moon__detail--three"></span>
+                </div>
+
+                <div class="hero__stars">
+                    <span class="hero__star hero__star--one"></span>
+                    <span class="hero__star hero__star--two"></span>
+                    <span class="hero__star hero__star--three"></span>
+                    <span class="hero__star hero__star--four"></span>
+                    <span class="hero__star hero__star--five"></span>
+                    <span class="hero__star hero__star--six"></span>
+                </div>
+
+                <div class="hero__mountains hero__mountains--back"></div>
+                <div class="hero__mountains hero__mountains--front"></div>
+
+                <div class="hero__castle">
+                    <div class="hero__castle__tower hero__castle__tower--left">
+                        <span></span>
+                    </div>
+
+                    <div class="hero__castle__keep">
+                        <div class="hero__castle__flag"></div>
+
+                        <span class="hero__castle__window hero__castle__window--one"></span>
+                        <span class="hero__castle__window hero__castle__window--two"></span>
+
+                        <div class="hero__castle__gate"></div>
+                    </div>
+
+                    <div class="hero__castle__tower hero__castle__tower--right">
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="hero__forest hero__forest--left">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="hero__forest hero__forest--right">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="hero__ground"></div>
+            </div>
+
+            <div class="hero__overlay"></div>
+
+            <div class="hero__content">
+                <p class="hero__eyebrow">
+                    ✦ 16-BIT FANTASY STREAMING REALM ✦
+                </p>
+
+                <h1 class="hero__title">
+                    Every story is
+                    <span>another kingdom.</span>
+                </h1>
+
+                <p class="hero__description">
+                    Cross the gates into a world of legendary adventures,
+                    enchanted lands and unforgettable stories inspired by
+                    the golden age of fantasy games.
+                </p>
+
+                <div class="hero__actions">
+                    <a href="#worlds" class="hero__button hero__button--primary">
+                        <span class="hero__button__icon">
+                            ▶
+                        </span>
+
+                        Explore Worlds
+                    </a>
+
+                    <a href="#passes" class="hero__button hero__button--secondary">
+                        Choose Your Pass
+                    </a>
+                </div>
+
+                <div class="hero__stats">
+                    <div class="hero__stat">
+                        <strong>08</strong>
+                        <span>Enchanted worlds</span>
+                    </div>
+
+                    <div class="hero__stat">
+                        <strong>120+</strong>
+                        <span>Epic adventures</span>
+                    </div>
+
+                    <div class="hero__stat">
+                        <strong>04</strong>
+                        <span>Hero profiles</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#worlds" class="hero__scroll">
+                <span class="hero__scroll__pixel"></span>
+                Begin your journey
+            </a>
+        </section>
+
+        <section class="shows" id="worlds">
+            <div class="shows__heading">
+                <p class="shows__eyebrow">
+                    ✦ CHOOSE YOUR DESTINATION ✦
+                </p>
+
+                <h2 class="shows__title">
+                    Explore the
+                    <span>Realms</span>
+                </h2>
+
+                <p class="shows__description">
+                    Every realm holds its own legends, creatures and
+                    unforgettable quests. Choose a world and begin your story.
+                </p>
+            </div>
+
+            <nav class="shows__tabs" aria-label="Realm categories">
+                <button data-tab-button="featured" class="shows__tabs__button shows__tabs__button--is-active">
+                    Featured Realms
+                </button>
+
+                <button data-tab-button="quests" class="shows__tabs__button">
+                    Epic Quests
+                </button>
+
+                <button data-tab-button="legends" class="shows__tabs__button">
+                    Hidden Legends
+                </button>
+            </nav>
+
+            <ul data-tab-id="featured" class="shows__list shows__list--is-active">
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--forest">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>WORLD 01</span>
+                                <span>FANTASY</span>
+                            </div>
+
+                            <h3>Emerald Hollow</h3>
+
+                            <p>
+                                Ancient forests hide forgotten temples,
+                                wandering spirits and a kingdom lost to time.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Enter world
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
                 </li>
-                <li class="hero__content__combos__combo">
-                    <img src="./dist/images/logos/disney_star_plus.png" alt="Disney+ - Star+ - Combo+">
-                    <button class="button">Assine Agora</button>
-                    <span class="text">R$ 45,90/mês*</span>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--crystal">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>WORLD 02</span>
+                                <span>MAGIC</span>
+                            </div>
+
+                            <h3>Crystal Vale</h3>
+
+                            <p>
+                                Follow the glow of enchanted crystals through
+                                frozen peaks and forgotten halls of magic.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Enter world
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--ember">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>WORLD 03</span>
+                                <span>ADVENTURE</span>
+                            </div>
+
+                            <h3>Ember Keep</h3>
+
+                            <p>
+                                Beyond the volcanic gates stands a fortress
+                                defended by fire, steel and ancient dragons.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Enter world
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--moon">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>WORLD 04</span>
+                                <span>MYSTERY</span>
+                            </div>
+
+                            <h3>Moonfall Citadel</h3>
+
+                            <p>
+                                Beneath an eternal moon, a silent city waits
+                                for the hero destined to awaken its guardians.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Enter world
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--ocean">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>WORLD 05</span>
+                                <span>EXPEDITION</span>
+                            </div>
+
+                            <h3>Sapphire Depths</h3>
+
+                            <p>
+                                Sail beyond the known map and uncover sunken
+                                kingdoms protected by creatures of the deep.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Enter world
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--sky">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>WORLD 06</span>
+                                <span>LEGEND</span>
+                            </div>
+
+                            <h3>Skybound Isles</h3>
+
+                            <p>
+                                Floating kingdoms drift above the clouds where
+                                airships race toward the edge of the world.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Enter world
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
                 </li>
             </ul>
-            <p class="text--small">
-                *O preço pode variar caso a assinatura seja feita através de outras plataformas.
-            </p>
-        </div>
-    </section>
-    <section class="shows">
-        <nav class="shows__tabs">
-            <button data-tab-button="em_breve" class="shows__tabs__button shows__tabs__button--is-active">
-                Em Breve
-            </button>
-            <button data-tab-button="populares" class="shows__tabs__button">
-                Mais populares
-            </button>
-            <button data-tab-button="star_plus" class="shows__tabs__button">
-                Mais no Star+
-            </button>
-        </nav>
-        <ul data-tab-id="em_breve" class="shows__list shows__list--is-active">
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-        </ul>
-        <ul data-tab-id="populares" class="shows__list">
-            <li class="shows__list__item">
-                <img src="./dist/images/mais_populares/obi_wan.jpg" alt="Obi Wan">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-        </ul>
-        <ul data-tab-id="star_plus" class="shows__list">
-            <li class="shows__list__item">
-                <img src="./dist/images/mais_no_star_plus/libertadores.jpg" alt="Liberadores">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-            <li class="shows__list__item">
-                <img src="./dist/images/em_breve/spidey.jpg" alt="Spidey">
-            </li>
-        </ul>
-    </section>
-    <section class="plans">
-        <h2 class="title--big">Escolha seu plano</h2>
-        <ul class="plans__list">
-            <li class="plans__list__item">
-                <img src="./dist/images/logos/disneyplus_underline.png" alt="Disney+">
-                <strong class="title--small">R$ 27,90/mês</strong>
-                <p class="text--big">
-                    No Disney+ você encontra as últimas estreias do cinema, originais e clássicos inesquecíveis.
+
+            <ul data-tab-id="quests" class="shows__list">
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--ember">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>QUEST 01</span>
+                                <span>DRAGONS</span>
+                            </div>
+
+                            <h3>The Last Flame</h3>
+
+                            <p>
+                                A dying kingdom sends its final knight toward
+                                the mountain where the last dragon sleeps.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Begin quest
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--forest">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>QUEST 02</span>
+                                <span>RELIC</span>
+                            </div>
+
+                            <h3>Crown of Moss</h3>
+
+                            <p>
+                                Find the forgotten crown before the forest
+                                closes its paths for another hundred years.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Begin quest
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--crystal">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>QUEST 03</span>
+                                <span>SORCERY</span>
+                            </div>
+
+                            <h3>Shards of Dawn</h3>
+
+                            <p>
+                                Recover the scattered fragments of an ancient
+                                crystal before the longest night begins.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Begin quest
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+
+            <ul data-tab-id="legends" class="shows__list">
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--moon">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>LEGEND 01</span>
+                                <span>MYTH</span>
+                            </div>
+
+                            <h3>The Silver Knight</h3>
+
+                            <p>
+                                A warrior without a name appears only when
+                                moonlight touches the ruins of the old capital.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Discover legend
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--ocean">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>LEGEND 02</span>
+                                <span>OCEAN</span>
+                            </div>
+
+                            <h3>Song Below</h3>
+
+                            <p>
+                                Sailors tell of a melody beneath the waves
+                                that leads the fearless toward a hidden throne.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Discover legend
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+
+                <li class="shows__list__item">
+                    <article class="realm-card realm-card--sky">
+                        <div class="realm-card__scene">
+                            <span class="realm-card__stars"></span>
+                            <span class="realm-card__orb"></span>
+                            <span class="realm-card__mountain realm-card__mountain--back"></span>
+                            <span class="realm-card__mountain realm-card__mountain--front"></span>
+                            <span class="realm-card__tower"></span>
+                            <span class="realm-card__ground"></span>
+                        </div>
+
+                        <div class="realm-card__content">
+                            <div class="realm-card__meta">
+                                <span>LEGEND 03</span>
+                                <span>SKY</span>
+                            </div>
+
+                            <h3>Beyond the Clouds</h3>
+
+                            <p>
+                                An abandoned airship carries a map to a realm
+                                that vanished from every history book.
+                            </p>
+
+                            <span class="realm-card__action">
+                                Discover legend
+                                <strong>→</strong>
+                            </span>
+                        </div>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section class="plans" id="passes">
+            <div class="plans__heading">
+                <p class="plans__eyebrow">
+                    ✦ PREPARE FOR THE JOURNEY ✦
                 </p>
-                <button class="button">Assine agora</button>
-            </li>
-            <li class="plans__list__item">
-                <img src="./dist/images/logos/disney_star_plus_sm.png" alt="Disney+">
-                <strong class="title--small">R$ 45,90/mês*</strong>
-                <p class="text--big">
-                    Assine Disney+ e Star+ juntos. Economize e aproveite agora os dois serviços por um preço único.
+
+                <h2 class="plans__title">
+                    Choose Your
+                    <span>Adventure Pass</span>
+                </h2>
+
+                <p class="plans__description">
+                    Every hero begins somewhere. Choose the pass that matches
+                    your journey and unlock the realms waiting beyond the gate.
                 </p>
-                <button class="button">Assine agora</button>
-            </li>
-            <li class="plans__list__item">
-                <img src="./dist/images/logos/disney_star_plus_starzplay_underline.png" alt="Disney+">
-                <strong class="title--small">R$ 55,90/mês*</strong>
-                <p class="text--big">
-                    Disney+, Star+ e STARZPLAY em um plano especial. Assine agora os três serviços juntos.
+            </div>
+
+            <ul class="plans__list">
+                <li class="plans__list__item">
+                    <article class="pass-card pass-card--traveler">
+                        <div class="pass-card__top">
+                            <div class="pass-card__emblem">
+                                <span class="pass-card__emblem__map"></span>
+                            </div>
+
+                            <span class="pass-card__level">
+                                LEVEL 01
+                            </span>
+                        </div>
+
+                        <p class="pass-card__type">
+                            EXPLORER PASS
+                        </p>
+
+                        <h3 class="pass-card__name">
+                            Traveler
+                        </h3>
+
+                        <p class="pass-card__tagline">
+                            For adventurers taking their first steps
+                            beyond the kingdom walls.
+                        </p>
+
+                        <div class="pass-card__price">
+                            <span>$</span>
+                            <strong>7.99</strong>
+                            <small>/ month</small>
+                        </div>
+
+                        <div class="pass-card__divider"></div>
+
+                        <ul class="pass-card__features">
+                            <li>
+                                <span>◆</span>
+                                Access to all enchanted realms
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Full HD streaming
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Watch on 1 device at a time
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Create 2 hero profiles
+                            </li>
+                        </ul>
+
+                        <button class="pass-card__button" type="button">
+                            Choose Traveler
+                        </button>
+                    </article>
+                </li>
+
+                <li class="plans__list__item">
+                    <article class="pass-card pass-card--knight">
+                        <div class="pass-card__banner">
+                            Most Chosen
+                        </div>
+
+                        <div class="pass-card__top">
+                            <div class="pass-card__emblem">
+                                <span class="pass-card__emblem__sword"></span>
+                            </div>
+
+                            <span class="pass-card__level">
+                                LEVEL 02
+                            </span>
+                        </div>
+
+                        <p class="pass-card__type">
+                            HERO PASS
+                        </p>
+
+                        <h3 class="pass-card__name">
+                            Knight
+                        </h3>
+
+                        <p class="pass-card__tagline">
+                            For heroes ready to unlock every quest
+                            and defend the realm.
+                        </p>
+
+                        <div class="pass-card__price">
+                            <span>$</span>
+                            <strong>12.99</strong>
+                            <small>/ month</small>
+                        </div>
+
+                        <div class="pass-card__divider"></div>
+
+                        <ul class="pass-card__features">
+                            <li>
+                                <span>◆</span>
+                                Everything in Traveler
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                4K enchanted streaming
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Watch on 3 devices at once
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Create 4 hero profiles
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Offline quest downloads
+                            </li>
+                        </ul>
+
+                        <button class="pass-card__button" type="button">
+                            Choose Knight
+                        </button>
+                    </article>
+                </li>
+
+                <li class="plans__list__item">
+                    <article class="pass-card pass-card--royal">
+                        <div class="pass-card__top">
+                            <div class="pass-card__emblem">
+                                <span class="pass-card__emblem__crown"></span>
+                            </div>
+
+                            <span class="pass-card__level">
+                                LEVEL 03
+                            </span>
+                        </div>
+
+                        <p class="pass-card__type">
+                            LEGENDARY PASS
+                        </p>
+
+                        <h3 class="pass-card__name">
+                            Royal
+                        </h3>
+
+                        <p class="pass-card__tagline">
+                            The complete experience for legendary
+                            adventurers and their entire guild.
+                        </p>
+
+                        <div class="pass-card__price">
+                            <span>$</span>
+                            <strong>17.99</strong>
+                            <small>/ month</small>
+                        </div>
+
+                        <div class="pass-card__divider"></div>
+
+                        <ul class="pass-card__features">
+                            <li>
+                                <span>◆</span>
+                                Everything in Knight
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Highest streaming quality
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Watch on 6 devices at once
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Create 8 hero profiles
+                            </li>
+
+                            <li>
+                                <span>◆</span>
+                                Early access to new realms
+                            </li>
+                        </ul>
+
+                        <button class="pass-card__button" type="button">
+                            Choose Royal
+                        </button>
+                    </article>
+                </li>
+            </ul>
+
+            <p class="plans__note">
+                Concept experience only — no real subscription or payment
+                is processed.
+            </p>
+        </section>
+
+        <section class="adventure" id="adventure">
+            <div class="adventure__heading">
+                <p class="adventure__eyebrow">
+                    ✦ YOUR QUEST NEVER STOPS ✦
                 </p>
-                <button class="button">Assine agora</button>
-            </li>
-        </ul>
-        <p class="text--small">
-            *O preço pode variar caso a assinatura seja feita através de outras plataformas.
-        </p>
-    </section>
-    <section class="image-text-section">
-        <img src="./dist/images/tv_pc_tablet_celular.png" alt="Imagem com TV, Computador, tablet e celular">
-        <div class="image-text-section__text_container">
-            <h2 class="title">Assista do seu jeito</h2>
-            <p class="text--big">
-                Aproveite a tela grande da TV ou assista no tablet, laptop, celular e outros aparelhos. Nossa seleção de títulos em 4K não para de crescer. Além disso, para a felicidade de todos, é possível assistir em até 4 telas ao mesmo tempo.
-            </p>
-        </div>
-    </section>
-    <section class="image-text-section image-text-section--image-full-width">
-        <picture>
-            <source media="(max-width: 768px)" srcset="./dist/images/fundo_rei_leao_celular.png" />
-            <img src="./dist/images/fundo_rei_leao.png" alt="Rei Leão">
-        </picture>
-        <div class="image-text-section__text_container image-text-section--image-full-width__text_container">
-            <h2 class="title">Baixe filmes e séries</h2>
-            <p class="text--big">
-                Baixe e assista quando e onde quiser. Assim, seus favoritos estão sempre com você, até mesmo sem internet.
-            </p>
-        </div>
-    </section>
-     <section class="available-devices">
-        <h2 class="title">Disponível nos seus dispositivos favoritos</h2>
-        <ul class="available-devices__list">
-            <li class="available-devices__list__item">
-                <img src="./dist/images/dispositivos/computador.png" alt="Computador">
-                <h4 class="title--small">Computador</h4>
-                <ul class="text">
-                    <li>Chrome OS</li>
-                    <li>MacOS</li>
-                    <li>PC Windows</li>
-                </ul>
-            </li>
-            <li class="available-devices__list__item">
-                <img src="./dist/images/dispositivos/tv.png" alt="Computador">
-                <h4 class="title--small">TV</h4>
-                <ul class="text">
-                    <li>Amazon Fire TV</li>
-                    <li>Android TV</li>
-                    <li>Apple TV</li>
-                    <li>Chromecast</li>
-                    <li>TVs LG</li>
-                    <li>Roku</li>
-                    <li>Samsung</li>
-                </ul>
-            </li>
-            <li class="available-devices__list__item">
-                <img src="./dist/images/dispositivos/videogames.png" alt="Computador">
-                <h4 class="title--small">Videogames</h4>
-                <ul class="text">
-                    <li>PS4</li>
-                    <li>PS5</li>
-                    <li>Xbox One</li>
-                    <li>Xbox Serix X</li>
-                    <li>Xbox Serix S</li>
-                </ul>
-            </li>
-            <li class="available-devices__list__item">
-                <img src="./dist/images/dispositivos/celular.png" alt="Computador">
-                <h4 class="title--small">Celulares e tablets</h4>
-                <ul class="text">
-                    <li>Tablets Amazon Fire</li>
-                    <li>Celulares e Tablets Android</li>
-                    <li>iPhone e iPad</li>
-                </ul>
-            </li>
-        </ul>
-    </section>
-    <section class="faq">
-        <h2 class="title">Perguntas frequentes</h2>
-        <ul class="faq__questions">
-            <li class="faq__questions__item">
-                <div class="faq__questions__item__question" data-faq-question>
-                    Pergunta?
+
+                <h2 class="adventure__title">
+                    Adventure
+                    <span>Everywhere</span>
+                </h2>
+
+                <p class="adventure__description">
+                    From the royal hall to the road beyond the mountains,
+                    take every story with you wherever your journey leads.
+                </p>
+            </div>
+
+            <div class="adventure__features">
+                <article class="adventure-feature">
+                    <div class="adventure-feature__visual adventure-feature__visual--stream" aria-hidden="true">
+                        <div class="stream-device stream-device--desktop">
+                            <div class="stream-device__screen">
+                                <span class="stream-device__moon"></span>
+                                <span class="stream-device__mountain"></span>
+                                <span class="stream-device__castle"></span>
+                                <span class="stream-device__ground"></span>
+                            </div>
+
+                            <span class="stream-device__stand"></span>
+                        </div>
+
+                        <div class="stream-device stream-device--tablet">
+                            <div class="stream-device__screen">
+                                <span class="stream-device__moon"></span>
+                                <span class="stream-device__mountain"></span>
+                                <span class="stream-device__castle"></span>
+                                <span class="stream-device__ground"></span>
+                            </div>
+                        </div>
+
+                        <div class="adventure-feature__spark adventure-feature__spark--one"></div>
+                        <div class="adventure-feature__spark adventure-feature__spark--two"></div>
+                        <div class="adventure-feature__spark adventure-feature__spark--three"></div>
+                    </div>
+
+                    <div class="adventure-feature__content">
+                        <span class="adventure-feature__number">
+                            01
+                        </span>
+
+                        <p class="adventure-feature__label">
+                            MULTI-SCREEN MAGIC
+                        </p>
+
+                        <h3>
+                            Your realm.
+                            <span>Your screen.</span>
+                        </h3>
+
+                        <p class="adventure-feature__text">
+                            Continue your adventure across desktop, television,
+                            console, tablet and mobile without losing your place.
+                        </p>
+
+                        <ul class="adventure-feature__stats">
+                            <li>
+                                <strong>4K</strong>
+                                <span>Kingdom quality</span>
+                            </li>
+
+                            <li>
+                                <strong>06</strong>
+                                <span>Simultaneous screens</span>
+                            </li>
+
+                            <li>
+                                <strong>∞</strong>
+                                <span>Stories to explore</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article class="adventure-feature adventure-feature--reverse">
+                    <div class="adventure-feature__visual adventure-feature__visual--offline" aria-hidden="true">
+                        <div class="offline-scene">
+                            <span class="offline-scene__moon"></span>
+                            <span class="offline-scene__star offline-scene__star--one"></span>
+                            <span class="offline-scene__star offline-scene__star--two"></span>
+                            <span class="offline-scene__star offline-scene__star--three"></span>
+
+                            <span class="offline-scene__mountain offline-scene__mountain--back"></span>
+                            <span class="offline-scene__mountain offline-scene__mountain--front"></span>
+
+                            <span class="offline-scene__tree offline-scene__tree--one"></span>
+                            <span class="offline-scene__tree offline-scene__tree--two"></span>
+
+                            <div class="offline-scene__campfire">
+                                <span></span>
+                            </div>
+
+                            <span class="offline-scene__ground"></span>
+                        </div>
+
+                        <div class="offline-badge">
+                            <span class="offline-badge__arrow">
+                                ↓
+                            </span>
+
+                            <div>
+                                <strong>QUEST SAVED</strong>
+                                <small>Ready for offline mode</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="adventure-feature__content">
+                        <span class="adventure-feature__number">
+                            02
+                        </span>
+
+                        <p class="adventure-feature__label">
+                            OFFLINE ADVENTURES
+                        </p>
+
+                        <h3>
+                            Carry the quest
+                            <span>beyond the signal.</span>
+                        </h3>
+
+                        <p class="adventure-feature__text">
+                            Download your favorite stories before leaving the
+                            kingdom and keep watching far beyond the reach of Wi-Fi.
+                        </p>
+
+                        <div class="adventure-feature__quest-status">
+                            <div>
+                                <span>Downloaded chapters</span>
+                                <strong>12 / 12</strong>
+                            </div>
+
+                            <div class="adventure-feature__progress">
+                                <span></span>
+                            </div>
+
+                            <small>
+                                Adventure pack ready
+                            </small>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="adventure__devices-heading">
+                <p>
+                    ✦ CHOOSE YOUR PORTAL ✦
+                </p>
+
+                <h3>
+                    Enter from any device
+                </h3>
+            </div>
+
+            <ul class="adventure__devices">
+                <li>
+                    <article class="device-card">
+                        <div class="device-card__icon">
+                            <span class="pixel-device pixel-device--desktop"></span>
+                        </div>
+
+                        <span class="device-card__code">
+                            PORTAL 01
+                        </span>
+
+                        <h4>
+                            Desktop
+                        </h4>
+
+                        <p>
+                            Explore every realm from your battle station.
+                        </p>
+
+                        <ul>
+                            <li>Windows</li>
+                            <li>macOS</li>
+                            <li>Chrome OS</li>
+                        </ul>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="device-card">
+                        <div class="device-card__icon">
+                            <span class="pixel-device pixel-device--tv"></span>
+                        </div>
+
+                        <span class="device-card__code">
+                            PORTAL 02
+                        </span>
+
+                        <h4>
+                            Living Room
+                        </h4>
+
+                        <p>
+                            Turn the largest screen into the royal cinema.
+                        </p>
+
+                        <ul>
+                            <li>Smart TV</li>
+                            <li>Apple TV</li>
+                            <li>Fire TV</li>
+                        </ul>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="device-card">
+                        <div class="device-card__icon">
+                            <span class="pixel-device pixel-device--console"></span>
+                        </div>
+
+                        <span class="device-card__code">
+                            PORTAL 03
+                        </span>
+
+                        <h4>
+                            Console
+                        </h4>
+
+                        <p>
+                            Pause the game and continue another kind of quest.
+                        </p>
+
+                        <ul>
+                            <li>PlayStation</li>
+                            <li>Xbox</li>
+                            <li>Game systems</li>
+                        </ul>
+                    </article>
+                </li>
+
+                <li>
+                    <article class="device-card">
+                        <div class="device-card__icon">
+                            <span class="pixel-device pixel-device--mobile"></span>
+                        </div>
+
+                        <span class="device-card__code">
+                            PORTAL 04
+                        </span>
+
+                        <h4>
+                            Mobile
+                        </h4>
+
+                        <p>
+                            Keep the kingdom in your pocket wherever you go.
+                        </p>
+
+                        <ul>
+                            <li>iPhone</li>
+                            <li>Android</li>
+                            <li>Tablets</li>
+                        </ul>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <section class="faq" id="faq">
+            <div class="faq__container">
+                <div class="faq__heading">
+                    <p class="faq__eyebrow">
+                        ✦ KNOWLEDGE FROM THE GUILD ✦
+                    </p>
+
+                    <h2 class="faq__title">
+                        Guild
+                        <span>Archives</span>
+                    </h2>
+
+                    <p class="faq__description">
+                        Before crossing the gates, consult the archives.
+                        The guild has recorded everything a new adventurer
+                        needs to know.
+                    </p>
                 </div>
-                <div class="faq__questions__item__answer text--big">
-                    A resposta da pergunta
+
+                <div class="faq__layout">
+                    <aside class="faq__sidebar">
+                        <span class="faq__sidebar__code">
+                            ARCHIVE / 01
+                        </span>
+
+                        <div class="faq__book" aria-hidden="true">
+                            <div class="faq__book__cover">
+                                <span class="faq__book__symbol">
+                                    PK
+                                </span>
+                            </div>
+
+                            <span class="faq__book__page faq__book__page--one"></span>
+                            <span class="faq__book__page faq__book__page--two"></span>
+                        </div>
+
+                        <h3>
+                            Adventurer's Guide
+                        </h3>
+
+                        <p>
+                            Five entries recovered from the royal library
+                            for travelers entering Pixel Kingdom.
+                        </p>
+
+                        <div class="faq__sidebar__status">
+                            <span></span>
+                            Archive unlocked
+                        </div>
+                    </aside>
+
+                    <ul class="faq__questions">
+                        <li class="faq__questions__item">
+                            <button class="faq__questions__item__question" data-faq-question type="button">
+                                What is Pixel Kingdom?
+                            </button>
+
+                            <div class="faq__questions__item__answer">
+                                <p>
+                                    Pixel Kingdom is a fictional fantasy
+                                    streaming-platform concept created as a
+                                    front-end portfolio project. Its interface
+                                    combines modern streaming patterns with
+                                    visual inspiration from classic 16-bit
+                                    adventure games.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="faq__questions__item">
+                            <button class="faq__questions__item__question" data-faq-question type="button">
+                                Can I actually subscribe to an Adventure Pass?
+                            </button>
+
+                            <div class="faq__questions__item__answer">
+                                <p>
+                                    No. Traveler, Knight and Royal are
+                                    fictional subscription tiers designed to
+                                    demonstrate pricing interfaces, hierarchy
+                                    and responsive front-end components.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="faq__questions__item">
+                            <button class="faq__questions__item__question" data-faq-question type="button">
+                                Which portals support the kingdom?
+                            </button>
+
+                            <div class="faq__questions__item__answer">
+                                <p>
+                                    The concept experience represents support
+                                    for desktop computers, smart televisions,
+                                    consoles, smartphones and tablets, with
+                                    layouts designed to adapt across different
+                                    screen sizes.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="faq__questions__item">
+                            <button class="faq__questions__item__question" data-faq-question type="button">
+                                Can adventures be saved for offline journeys?
+                            </button>
+
+                            <div class="faq__questions__item__answer">
+                                <p>
+                                    The interface includes an offline-download
+                                    concept to demonstrate how a real streaming
+                                    service could communicate saved content
+                                    and download status to users.
+                                </p>
+                            </div>
+                        </li>
+
+                        <li class="faq__questions__item">
+                            <button class="faq__questions__item__question" data-faq-question type="button">
+                                How was this kingdom built?
+                            </button>
+
+                            <div class="faq__questions__item__answer">
+                                <p>
+                                    The project is built with semantic HTML,
+                                    SCSS, JavaScript and Gulp. Most of the
+                                    fantasy scenery, icons and pixel-style
+                                    illustrations are created directly with
+                                    CSS rather than external artwork.
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
-            </li>
-            <li class="faq__questions__item">
-                <div class="faq__questions__item__question" data-faq-question>
-                    Pergunta?
-                </div>
-                <div class="faq__questions__item__answer text--big">
-                    A resposta da pergunta
-                </div>
-            </li>
-            <li class="faq__questions__item">
-                <div class="faq__questions__item__question" data-faq-question>
-                    Pergunta?
-                </div>
-                <div class="faq__questions__item__answer text--big">
-                    A resposta da pergunta
-                </div>
-            </li>
-        </ul>
-    </section>
+            </div>
+        </section>
+    </main>
 
     <footer class="footer">
+        <div class="footer__landscape" aria-hidden="true">
+            <span class="footer__star footer__star--one"></span>
+            <span class="footer__star footer__star--two"></span>
+            <span class="footer__star footer__star--three"></span>
+            <span class="footer__star footer__star--four"></span>
+
+            <span class="footer__mountain footer__mountain--back"></span>
+            <span class="footer__mountain footer__mountain--front"></span>
+
+            <div class="footer__castle">
+                <span></span>
+            </div>
+        </div>
+
         <div class="footer__container">
-            <img class="footer__logo" src="./dist/images/disneyplus.svg" alt="Disney+">
-            <ul class="footer__links">
-                <li class="footer__links__item">
-                    <div class="language-selector">
-                        <img src="./dist/images/icones/globe.svg" alt="Globo do mundo">
-                        <select>
-                            <option>English</option>
-                            <option selected>Português</option>
-                        </select>
-                    </div>
-                </li>
-                <li class="footer__links__item">
-                    <a href="#" class="text--small">Termos e Condições de Uso</a>
-                </li>
-                <li class="footer__links__item">
-                    <a href="" class="text--small">Política de privacidade</a>
-                </li>
-                <li class="footer__links__item">
-                    <a href="#" class="text--small">Proteção de Dados no Brasil</a>
-                </li>
-                <li class="footer__links__item">
-                    <a href="#" class="text--small">Anúncios personalizados</a>
-                </li>
-                <li class="footer__links__item">
-                    <a href="" class="text--small">
-                        Dispositivos compatíveis
+            <div class="footer__top">
+                <a href="#top" class="footer__brand" aria-label="Back to Pixel Kingdom home">
+                    <span class="footer__brand__crest">
+                        PK
+                    </span>
+
+                    <span class="footer__brand__text">
+                        <strong>PIXEL KINGDOM</strong>
+                        <small>Fantasy Streaming Realm</small>
+                    </span>
+                </a>
+
+                <p class="footer__tagline">
+                    Stories forged in pixels.
+                    Adventures made to be remembered.
+                </p>
+            </div>
+
+            <div class="footer__navigation">
+                <div class="footer__column">
+                    <span class="footer__column__title">
+                        Explore
+                    </span>
+
+                    <a href="#worlds">
+                        Featured Realms
                     </a>
-                </li>
-                <li class="footer__links__item">
-                    <a href="#" class="text--small">Ajuda</a>
-                </li>
-                <li class="footer__links__item">
-                    <a href="" class="text--small">Sobre o Disney+</a>
-                </li>
-            </ul>
-            <p class="text--small">
-                ® 2022 Disney, Disney+ e The Walt Disney Company. Todos os direitos reservados. Serviço de assinatura paga. Conteúdo sujeito a disponibilidade.
-            </p>
-            <p class="text--small">
-                Disney+ é um serviço pago, baseado em assinatura e sujeito a termos e condições. O serviço Disney+ é comercializado por The Walt Disney Company (Brasil) Ltda., World Trade Center, Av. Das Nações Unidas, 12.551, 12.555, 12.559, Piso 10, São Paulo/SP – CEP 04578-903, Brasil e CNPJ/M 73.042.962/0004-20
-            </p>
+
+                    <a href="#worlds">
+                        Epic Quests
+                    </a>
+
+                    <a href="#worlds">
+                        Hidden Legends
+                    </a>
+                </div>
+
+                <div class="footer__column">
+                    <span class="footer__column__title">
+                        Membership
+                    </span>
+
+                    <a href="#passes">
+                        Traveler
+                    </a>
+
+                    <a href="#passes">
+                        Knight
+                    </a>
+
+                    <a href="#passes">
+                        Royal
+                    </a>
+                </div>
+
+                <div class="footer__column">
+                    <span class="footer__column__title">
+                        Kingdom
+                    </span>
+
+                    <a href="#adventure">
+                        Adventure Everywhere
+                    </a>
+
+                    <a href="#faq">
+                        Guild Archives
+                    </a>
+
+                    <a href="#top">
+                        Return to Gate
+                    </a>
+                </div>
+
+                <div class="footer__column footer__column--status">
+                    <span class="footer__column__title">
+                        Realm Status
+                    </span>
+
+                    <div class="footer__status">
+                        <span class="footer__status__light"></span>
+
+                        <div>
+                            <strong>
+                                Kingdom Online
+                            </strong>
+
+                            <small>
+                                All portals operational
+                            </small>
+                        </div>
+                    </div>
+
+                    <span class="footer__version">
+                        BUILD 1.0 / MAIN REALM
+                    </span>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>
+                    Pixel Kingdom is a fictional streaming concept
+                    created for portfolio purposes.
+                </p>
+
+                <p>
+                    Designed &amp; developed by
+                    <strong>Herick Gomes</strong>
+                    · 2026
+                </p>
+            </div>
         </div>
     </footer>
-    
+
     <script src="./src/main.js"></script>
 </body>
+
 </html>

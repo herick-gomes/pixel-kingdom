@@ -1,67 +1,357 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const buttons = document.querySelectorAll('[data-tab-button]');
-    const questions = document.querySelectorAll('[data-faq-question]');
+document.addEventListener('DOMContentLoaded', () => {
+    setupHeader();
+    setupTabs();
+    setupFaq();
+});
 
-    const heroSection = document.querySelector('.hero');
-    const alturaHero = heroSection.clientHeight;
+function setupHeader() {
+    const header = document.querySelector('.header');
+    const hero = document.querySelector('.hero');
 
-    window.addEventListener('scroll', function() {
-        const posicaoAtual = window.scrollY;
+    if (!header || !hero) {
+        return;
+    }
 
-        if (posicaoAtual < alturaHero) {
-            ocultaElementosDoHeader();
-        } else {
-            exibeElementosDoHeader();
+    const updateHeader = () => {
+        const heroLimit = Math.max(
+            hero.offsetHeight - header.offsetHeight,
+            0
+        );
+
+        header.classList.toggle(
+            'header--is-hidden',
+            window.scrollY < heroLimit
+        );
+    };
+
+    updateHeader();
+
+    window.addEventListener(
+        'scroll',
+        updateHeader,
+        { passive: true }
+    );
+
+    window.addEventListener(
+        'resize',
+        updateHeader
+    );
+}
+
+function setupTabs() {
+    const buttons = Array.from(
+        document.querySelectorAll('[data-tab-button]')
+    );
+
+    const panels = Array.from(
+        document.querySelectorAll('[data-tab-id]')
+    );
+
+    if (!buttons.length || !panels.length) {
+        return;
+    }
+
+    const tabsContainer = buttons[0].parentElement;
+
+    if (tabsContainer) {
+        tabsContainer.setAttribute(
+            'role',
+            'tablist'
+        );
+    }
+
+    buttons.forEach((button, index) => {
+        const tabId = button.dataset.tabButton;
+
+        button.setAttribute(
+            'role',
+            'tab'
+        );
+
+        button.setAttribute(
+            'aria-selected',
+            button.classList.contains(
+                'shows__tabs__button--is-active'
+            )
+                ? 'true'
+                : 'false'
+        );
+
+        button.setAttribute(
+            'tabindex',
+            button.classList.contains(
+                'shows__tabs__button--is-active'
+            )
+                ? '0'
+                : '-1'
+        );
+
+        if (tabId) {
+            button.id = `tab-${tabId}`;
+
+            button.setAttribute(
+                'aria-controls',
+                `panel-${tabId}`
+            );
         }
-    })
 
-    // Seção de atrações, programação das abas
-    for (let i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener('click', function(botao) {
-            const abaAlvo = botao.target.dataset.tabButton;
-            const aba = document.querySelector(`[data-tab-id=${abaAlvo}]`);
-            escondeTodasAbas();
-            aba.classList.add('shows__list--is-active');
-            removeBotaoAtivo();
-            botao.target.classList.add('shows__tabs__button--is-active');
-        })
-    }
+        button.addEventListener(
+            'click',
+            () => {
+                activateTab(
+                    button,
+                    buttons,
+                    panels
+                );
+            }
+        );
 
-    // Seção FAQ, accordion
-    for (let i = 0; i < questions.length; i++) {
-        questions[i].addEventListener('click', abreOuFechaResposta);
-    }
-})
+        button.addEventListener(
+            'keydown',
+            (event) => {
+                handleTabKeyboard(
+                    event,
+                    index,
+                    buttons,
+                    panels
+                );
+            }
+        );
+    });
 
-function ocultaElementosDoHeader() {
-    const header = document.querySelector('header');
-    header.classList.add('header--is-hidden');
+    panels.forEach((panel) => {
+        const tabId = panel.dataset.tabId;
+
+        panel.setAttribute(
+            'role',
+            'tabpanel'
+        );
+
+        if (tabId) {
+            panel.id = `panel-${tabId}`;
+
+            panel.setAttribute(
+                'aria-labelledby',
+                `tab-${tabId}`
+            );
+        }
+
+        panel.hidden = !panel.classList.contains(
+            'shows__list--is-active'
+        );
+    });
 }
 
-function exibeElementosDoHeader() {
-    const header = document.querySelector('header');
-    header.classList.remove('header--is-hidden');
-}
+function activateTab(
+    selectedButton,
+    buttons,
+    panels
+) {
+    const selectedTab =
+        selectedButton.dataset.tabButton;
 
-function abreOuFechaResposta(elemento) {
-    const classe = 'faq__questions__item--is-open';
-    const elementoPai = elemento.target.parentNode;
-
-    elementoPai.classList.toggle(classe);
-}
-
-function removeBotaoAtivo() {
-    const buttons = document.querySelectorAll('[data-tab-button]');
-
-    for (let i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove('shows__tabs__button--is-active');
+    if (!selectedTab) {
+        return;
     }
+
+    buttons.forEach((button) => {
+        const isActive =
+            button === selectedButton;
+
+        button.classList.toggle(
+            'shows__tabs__button--is-active',
+            isActive
+        );
+
+        button.setAttribute(
+            'aria-selected',
+            String(isActive)
+        );
+
+        button.setAttribute(
+            'tabindex',
+            isActive ? '0' : '-1'
+        );
+    });
+
+    panels.forEach((panel) => {
+        const isActive =
+            panel.dataset.tabId === selectedTab;
+
+        panel.classList.toggle(
+            'shows__list--is-active',
+            isActive
+        );
+
+        panel.hidden = !isActive;
+    });
 }
 
-function escondeTodasAbas() {
-    const tabsContainer = document.querySelectorAll('[data-tab-id]');
+function handleTabKeyboard(
+    event,
+    currentIndex,
+    buttons,
+    panels
+) {
+    const validKeys = [
+        'ArrowLeft',
+        'ArrowRight',
+        'Home',
+        'End'
+    ];
 
-    for (let i = 0; i < tabsContainer.length; i++) {
-        tabsContainer[i].classList.remove('shows__list--is-active');
+    if (!validKeys.includes(event.key)) {
+        return;
     }
+
+    event.preventDefault();
+
+    let nextIndex = currentIndex;
+
+    if (event.key === 'ArrowRight') {
+        nextIndex =
+            (currentIndex + 1) %
+            buttons.length;
+    }
+
+    if (event.key === 'ArrowLeft') {
+        nextIndex =
+            (currentIndex - 1 + buttons.length) %
+            buttons.length;
+    }
+
+    if (event.key === 'Home') {
+        nextIndex = 0;
+    }
+
+    if (event.key === 'End') {
+        nextIndex =
+            buttons.length - 1;
+    }
+
+    const nextButton =
+        buttons[nextIndex];
+
+    nextButton.focus();
+
+    activateTab(
+        nextButton,
+        buttons,
+        panels
+    );
+}
+
+function setupFaq() {
+    const questions = Array.from(
+        document.querySelectorAll(
+            '[data-faq-question]'
+        )
+    );
+
+    if (!questions.length) {
+        return;
+    }
+
+    questions.forEach((question, index) => {
+        const item = question.closest(
+            '.faq__questions__item'
+        );
+
+        const answer = item?.querySelector(
+            '.faq__questions__item__answer'
+        );
+
+        if (!item || !answer) {
+            return;
+        }
+
+        const answerId =
+            `faq-answer-${index + 1}`;
+
+        answer.id = answerId;
+
+        question.setAttribute(
+            'aria-controls',
+            answerId
+        );
+
+        const isOpen =
+            item.classList.contains(
+                'faq__questions__item--is-open'
+            );
+
+        question.setAttribute(
+            'aria-expanded',
+            String(isOpen)
+        );
+
+        answer.hidden = !isOpen;
+
+        question.addEventListener(
+            'click',
+            () => {
+                toggleFaqItem(
+                    item,
+                    question,
+                    answer,
+                    questions
+                );
+            }
+        );
+    });
+}
+
+function toggleFaqItem(
+    currentItem,
+    currentQuestion,
+    currentAnswer,
+    questions
+) {
+    const openClass =
+        'faq__questions__item--is-open';
+
+    const willOpen =
+        !currentItem.classList.contains(
+            openClass
+        );
+
+    questions.forEach((question) => {
+        const item = question.closest(
+            '.faq__questions__item'
+        );
+
+        const answer = item?.querySelector(
+            '.faq__questions__item__answer'
+        );
+
+        if (!item || !answer) {
+            return;
+        }
+
+        item.classList.remove(
+            openClass
+        );
+
+        question.setAttribute(
+            'aria-expanded',
+            'false'
+        );
+
+        answer.hidden = true;
+    });
+
+    if (!willOpen) {
+        return;
+    }
+
+    currentItem.classList.add(
+        openClass
+    );
+
+    currentQuestion.setAttribute(
+        'aria-expanded',
+        'true'
+    );
+
+    currentAnswer.hidden = false;
 }

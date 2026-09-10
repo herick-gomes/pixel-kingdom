@@ -1,48 +1,669 @@
-.plans {
-    padding: 5.6vw;
+@use 'variaveis';
 
-    h2 {
+.plans {
+    position: relative;
+
+    padding:
+        120px max(24px, calc((100vw - 1180px) / 2));
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 22%,
+            rgba(246, 196, 83, 0.08),
+            transparent 26%),
+        radial-gradient(circle at 8% 70%,
+            rgba(109, 93, 252, 0.12),
+            transparent 28%),
+        linear-gradient(180deg,
+            variaveis.$kingdomNight 0%,
+            #0c1022 50%,
+            variaveis.$kingdomNight 100%);
+
+    &::before {
+        content: '';
+
+        position: absolute;
+
+        inset: 0;
+
+        opacity: 0.13;
+
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.025) 1px,
+                transparent 1px),
+            linear-gradient(90deg,
+                rgba(255, 255, 255, 0.025) 1px,
+                transparent 1px);
+
+        background-size: 16px 16px;
+
+        pointer-events: none;
+    }
+
+    &__heading {
+        position: relative;
+        z-index: 1;
+
+        max-width: 700px;
+
+        margin: 0 auto 58px;
+
         text-align: center;
+    }
+
+    &__eyebrow {
+        margin-bottom: 14px;
+
+        color: variaveis.$kingdomGold;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 2px;
+    }
+
+    &__title {
+        margin-bottom: 18px;
+
+        color: variaveis.$kingdomCream;
+
+        font-size:
+            clamp(38px,
+                4vw,
+                58px);
+
+        line-height: 1.05;
+
+        letter-spacing: -1.7px;
+
+        span {
+            display: block;
+
+            margin-top: 6px;
+
+            color: variaveis.$kingdomGoldSoft;
+
+            text-shadow:
+                3px 3px 0 rgba(109, 93, 252, 0.3);
+        }
+    }
+
+    &__description {
+        color: variaveis.$kingdomMuted;
+
+        font-size: 15px;
+
+        line-height: 1.7;
     }
 
     &__list {
-        display: flex;
-        justify-content: space-around;
-        margin-top: 50px;
+        position: relative;
+        z-index: 1;
 
-        @media (max-width: 768px) {
-            display: block;
-        }
+        display: grid;
 
-        .button {
-            margin-top: 24px;
-        }
-        
-        &__item {
-            text-align: center;
-            padding: 60px 44px 44px;
-            max-width: 380px;
-            width: 100%;
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
 
-            &:nth-child(2) {
-                background-image: url(../images/fundo_combo_plus.png); 
-                background-repeat: no-repeat;
-                background-size: contain;
-            }
+        align-items: stretch;
 
-            img {
-                height: 83px;
-            }
+        gap: 22px;
 
-            strong {
-                display: block;
-                margin-top: 24px;
-            }
-        }
-
+        margin: 0;
     }
 
-    p {
+    &__list__item {
+        min-width: 0;
+    }
+
+    &__note {
+        position: relative;
+        z-index: 1;
+
+        margin-top: 32px;
+
+        color: variaveis.$kingdomMuted;
+
+        font-size: 9px;
+
+        letter-spacing: 0.7px;
+
         text-align: center;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 950px) {
+        &__list {
+            grid-template-columns: 1fr;
+
+            max-width: 600px;
+
+            margin-right: auto;
+            margin-left: auto;
+        }
+    }
+
+    @media (max-width: 680px) {
+        padding-top: 90px;
+        padding-bottom: 90px;
+    }
+}
+
+.pass-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    height: 100%;
+
+    padding: 32px 28px 28px;
+
+    overflow: hidden;
+
+    border:
+        1px solid variaveis.$kingdomBorderSoft;
+
+    background:
+        linear-gradient(180deg,
+            rgba(23, 29, 56, 0.92),
+            rgba(13, 17, 36, 0.96));
+
+    box-shadow:
+        8px 8px 0 rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        box-shadow 0.22s ease;
+
+    &::before {
+        content: '';
+
+        position: absolute;
+
+        top: 0;
+        right: 0;
+        left: 0;
+
+        height: 4px;
+
+        background:
+            variaveis.$kingdomPurple;
+    }
+
+    &:hover {
+        transform:
+            translate(-3px, -3px);
+
+        border-color:
+            variaveis.$kingdomBorder;
+
+        box-shadow:
+            11px 11px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    &__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 16px;
+
+        margin-bottom: 24px;
+    }
+
+    &__emblem {
+        position: relative;
+
+        display: grid;
+        place-items: center;
+
+        width: 58px;
+        height: 58px;
+
+        border:
+            2px solid variaveis.$kingdomBorder;
+
+        background:
+            rgba(109, 93, 252, 0.08);
+
+        box-shadow:
+            4px 4px 0 rgba(0, 0, 0, 0.3);
+
+        &__map {
+            position: relative;
+
+            display: block;
+
+            width: 27px;
+            height: 22px;
+
+            border:
+                3px solid variaveis.$kingdomGoldSoft;
+
+            transform:
+                skewY(-5deg);
+
+            &::before,
+            &::after {
+                content: '';
+
+                position: absolute;
+
+                top: -3px;
+
+                width: 3px;
+                height: 22px;
+
+                background:
+                    variaveis.$kingdomGoldSoft;
+            }
+
+            &::before {
+                left: 7px;
+
+                transform:
+                    rotate(10deg);
+            }
+
+            &::after {
+                right: 7px;
+
+                transform:
+                    rotate(-10deg);
+            }
+        }
+
+        &__sword {
+            position: relative;
+
+            display: block;
+
+            width: 5px;
+            height: 31px;
+
+            transform:
+                rotate(45deg);
+
+            background:
+                variaveis.$kingdomCream;
+
+            box-shadow:
+                0 0 8px rgba(255, 247, 214, 0.25);
+
+            &::before {
+                content: '';
+
+                position: absolute;
+
+                right: -8px;
+                bottom: 6px;
+
+                width: 21px;
+                height: 4px;
+
+                background:
+                    variaveis.$kingdomGold;
+            }
+
+            &::after {
+                content: '';
+
+                position: absolute;
+
+                bottom: -7px;
+                left: 0;
+
+                width: 5px;
+                height: 8px;
+
+                background:
+                    variaveis.$kingdomGold;
+            }
+        }
+
+        &__crown {
+            position: relative;
+
+            display: block;
+
+            width: 31px;
+            height: 22px;
+
+            clip-path:
+                polygon(0 20%,
+                    26% 48%,
+                    38% 0,
+                    52% 48%,
+                    75% 5%,
+                    100% 20%,
+                    88% 100%,
+                    12% 100%);
+
+            background:
+                variaveis.$kingdomGold;
+
+            box-shadow:
+                0 0 10px rgba(246, 196, 83, 0.32);
+        }
+    }
+
+    &__level {
+        padding: 6px 8px;
+
+        border:
+            1px solid variaveis.$kingdomBorderSoft;
+
+        color:
+            variaveis.$kingdomMuted;
+
+        font-size: 8px;
+        font-weight: 700;
+
+        letter-spacing: 1px;
+    }
+
+    &__type {
+        margin-bottom: 7px;
+
+        color:
+            variaveis.$kingdomGold;
+
+        font-size: 8px;
+        font-weight: 700;
+
+        letter-spacing: 1.5px;
+    }
+
+    &__name {
+        margin-bottom: 10px;
+
+        color:
+            variaveis.$kingdomCream;
+
+        font-size: 32px;
+
+        line-height: 1;
+
+        letter-spacing: -1px;
+    }
+
+    &__tagline {
+        min-height: 62px;
+
+        margin-bottom: 24px;
+
+        color:
+            variaveis.$kingdomMuted;
+
+        font-size: 12px;
+
+        line-height: 1.6;
+    }
+
+    &__price {
+        display: flex;
+        align-items: flex-start;
+
+        margin-bottom: 24px;
+
+        color:
+            variaveis.$kingdomCream;
+
+        span {
+            margin-top: 8px;
+            margin-right: 4px;
+
+            color:
+                variaveis.$kingdomGold;
+
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        strong {
+            font-size: 39px;
+
+            line-height: 1;
+        }
+
+        small {
+            align-self: flex-end;
+
+            margin-bottom: 4px;
+            margin-left: 7px;
+
+            color:
+                variaveis.$kingdomMuted;
+
+            font-size: 10px;
+        }
+    }
+
+    &__divider {
+        width: 100%;
+        height: 1px;
+
+        margin-bottom: 23px;
+
+        background:
+            linear-gradient(90deg,
+                variaveis.$kingdomBorder,
+                transparent);
+    }
+
+    &__features {
+        display: flex;
+        flex-direction: column;
+
+        gap: 13px;
+
+        margin-bottom: 28px;
+
+        li {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 10px;
+
+            color:
+                variaveis.$kingdomMuted;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+            span {
+                margin-top: 2px;
+
+                color:
+                    variaveis.$kingdomEmerald;
+
+                font-size: 8px;
+            }
+        }
+    }
+
+    &__button {
+        width: 100%;
+        min-height: 48px;
+
+        margin-top: auto;
+
+        border:
+            2px solid variaveis.$kingdomBorder;
+
+        background:
+            rgba(109, 93, 252, 0.08);
+
+        color:
+            variaveis.$kingdomGoldSoft;
+
+        font-size: 10px;
+        font-weight: 700;
+
+        letter-spacing: 1px;
+
+        text-transform: uppercase;
+
+        cursor: pointer;
+
+        box-shadow:
+            4px 4px 0 rgba(0, 0, 0, 0.32);
+
+        transition:
+            transform 0.18s ease,
+            background-color 0.18s ease,
+            color 0.18s ease;
+
+        &:hover {
+            transform:
+                translate(-2px, -2px);
+
+            background:
+                variaveis.$kingdomGold;
+
+            color:
+                variaveis.$kingdomNight;
+        }
+    }
+
+    &__banner {
+        position: absolute;
+
+        top: 19px;
+        right: -39px;
+
+        width: 145px;
+
+        padding: 7px 0;
+
+        transform:
+            rotate(45deg);
+
+        background:
+            variaveis.$kingdomGold;
+
+        color:
+            variaveis.$kingdomNight;
+
+        font-size: 7px;
+        font-weight: 700;
+
+        letter-spacing: 0.9px;
+
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    &--traveler {
+        &::before {
+            background:
+                variaveis.$kingdomEmerald;
+        }
+
+        .pass-card__emblem {
+            border-color:
+                rgba(52, 211, 153, 0.34);
+
+            background:
+                rgba(52, 211, 153, 0.06);
+        }
+    }
+
+    &--knight {
+        transform:
+            translateY(-13px);
+
+        border-color:
+            rgba(246, 196, 83, 0.38);
+
+        background:
+            linear-gradient(180deg,
+                rgba(35, 31, 68, 0.98),
+                rgba(14, 17, 38, 0.98));
+
+        box-shadow:
+            10px 10px 0 rgba(0, 0, 0, 0.28),
+            0 0 35px rgba(109, 93, 252, 0.09);
+
+        &::before {
+            background:
+                linear-gradient(90deg,
+                    variaveis.$kingdomPurple,
+                    variaveis.$kingdomGold );
+        }
+
+        .pass-card__emblem {
+            border-color:
+                rgba(246, 196, 83, 0.42);
+
+            background:
+                rgba(109, 93, 252, 0.14);
+        }
+
+        .pass-card__button {
+            border-color:
+                variaveis.$kingdomGold;
+
+            background:
+                linear-gradient(135deg,
+                    variaveis.$kingdomPurple,
+                    variaveis.$kingdomPurpleDark );
+
+            color:
+                variaveis.$kingdomCream;
+        }
+
+        &:hover {
+            transform:
+                translate(-3px, -16px);
+        }
+    }
+
+    &--royal {
+        &::before {
+            background:
+                variaveis.$kingdomGold;
+        }
+
+        .pass-card__emblem {
+            border-color:
+                rgba(246, 196, 83, 0.42);
+
+            background:
+                rgba(246, 196, 83, 0.06);
+        }
+    }
+
+    @media (max-width: 950px) {
+        &--knight {
+            transform: none;
+
+            &:hover {
+                transform:
+                    translate(-3px, -3px);
+            }
+        }
+
+        &__tagline {
+            min-height: auto;
+        }
+    }
+
+    @media (max-width: 520px) {
+        padding: 27px 21px 23px;
+
+        &__name {
+            font-size: 28px;
+        }
+
+        &__price {
+            strong {
+                font-size: 35px;
+            }
+        }
     }
 }

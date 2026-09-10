@@ -1,6 +1,38 @@
-$corDeFundo: #040714;
-$corTextoPrincipal: silver;
-$corTextoSecundario: #f9f9f9;
-$corDeFundoBotaoPrimario: #6421ff;
-$corDeFundoBotaoSecundario: #0063e5;
-$corDeFundoBotaoDark: #000;
+// Pixel Kingdom — Fantasy Color System
+
+// Legacy variables kept during the redesign
+$corDeFundo: #080b18;
+$corTextoPrincipal: #aeb8d0;
+$corTextoSecundario: #fff7d6;
+
+$corDeFundoBotaoPrimario: #6d5dfc;
+$corDeFundoBotaoSecundario: #2563eb;
+$corDeFundoBotaoDark: #050816;
+
+// Core kingdom palette
+$kingdomNight: #080b18;
+$kingdomNightSoft: #11162b;
+$kingdomSurface: #171d38;
+
+$kingdomPurple: #6d5dfc;
+$kingdomPurpleDark: #4338ca;
+
+$kingdomBlue: #38bdf8;
+$kingdomBlueDark: #2563eb;
+
+$kingdomGold: #f6c453;
+$kingdomGoldSoft: #ffe7a3;
+
+$kingdomEmerald: #34d399;
+$kingdomRose: #fb7185;
+
+$kingdomCream: #fff7d6;
+$kingdomText: #eef2ff;
+$kingdomMuted: #aeb8d0;
+
+$kingdomBorder: rgba(246, 196, 83, 0.24);
+$kingdomBorderSoft: rgba(174, 184, 208, 0.14);
+
+$kingdomShadow: rgba(0, 0, 0, 0.45);
+$kingdomGlowPurple: rgba(109, 93, 252, 0.28);
+$kingdomGlowGold: rgba(246, 196, 83, 0.2);

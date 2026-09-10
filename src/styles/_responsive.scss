@@ -1,0 +1,868 @@
+@use 'variaveis';
+
+// --------------------------------------------------
+// Global responsive polish
+// --------------------------------------------------
+
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+a,
+button,
+select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible {
+    outline:
+        2px solid variaveis.$kingdomGold;
+
+    outline-offset: 4px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+// --------------------------------------------------
+// Large tablets / small laptops
+// --------------------------------------------------
+
+@media (max-width: 1024px) {
+    .header {
+        &__container {
+            width:
+                min(100% - 36px,
+                    1180px);
+        }
+
+        &__navigation {
+            gap: 20px;
+
+            a {
+                font-size: 9px;
+            }
+        }
+    }
+
+    .hero {
+        padding-right: 30px;
+        padding-left: 30px;
+
+        &__content {
+            width: 61%;
+        }
+
+        &__castle {
+            right: 3%;
+        }
+    }
+
+    .shows,
+    .plans,
+    .adventure,
+    .faq {
+        padding-right: 30px;
+        padding-left: 30px;
+    }
+
+    .footer {
+        &__container {
+            width:
+                min(100% - 40px,
+                    1180px);
+        }
+    }
+}
+
+// --------------------------------------------------
+// Tablet
+// --------------------------------------------------
+
+@media (max-width: 850px) {
+    .header {
+        &__container {
+            min-height: 68px;
+        }
+
+        &__navigation {
+            display: none;
+        }
+    }
+
+    .hero {
+        padding-right: 24px;
+        padding-left: 24px;
+
+        &__content {
+            width: 100%;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    section[id] {
+        scroll-margin-top: 72px;
+    }
+
+    .hero {
+        min-height: 820px;
+
+        padding:
+            110px 20px 90px;
+
+        &__moon {
+            top: 12%;
+            right: 10%;
+
+            width:
+                clamp(92px,
+                    22vw,
+                    125px);
+        }
+
+        &__castle {
+            top: 18%;
+
+            width:
+                min(300px,
+                    76vw);
+
+            height: 245px;
+        }
+
+        &__forest {
+            &--left {
+                left: -1%;
+            }
+
+            &--right {
+                right: -4%;
+            }
+        }
+
+        &__content {
+            max-width: 630px;
+
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        &__title {
+            max-width: 560px;
+        }
+
+        &__description {
+            max-width: 520px;
+        }
+
+        &__actions {
+            flex-wrap: wrap;
+        }
+
+        &__button {
+            min-width: 190px;
+        }
+    }
+
+    .shows {
+        padding:
+            85px 20px 90px;
+
+        &__heading {
+            margin-bottom: 38px;
+        }
+
+        &__tabs {
+            max-width: 100%;
+
+            margin-bottom: 34px;
+        }
+    }
+
+    .plans {
+        padding:
+            90px 20px;
+
+        &__heading {
+            margin-bottom: 46px;
+        }
+
+        &__list {
+            width: 100%;
+
+            max-width: 580px;
+        }
+    }
+
+    .pass-card {
+        &__features {
+            li {
+                font-size: 12px;
+            }
+        }
+    }
+
+    .adventure {
+        padding:
+            90px 20px;
+
+        &__heading {
+            margin-bottom: 46px;
+        }
+
+        &__devices-heading {
+            margin-top: 72px;
+        }
+    }
+
+    .adventure-feature {
+        &__visual {
+            min-height: 380px;
+        }
+
+        &__content {
+            padding:
+                40px 30px;
+        }
+
+        &__text {
+            max-width: none;
+        }
+    }
+
+    .offline-badge {
+        right: 20px;
+        bottom: 20px;
+    }
+
+    .faq {
+        padding:
+            90px 20px;
+
+        &__heading {
+            margin-bottom: 44px;
+        }
+    }
+
+    .footer {
+        &__container {
+            width:
+                min(100% - 36px,
+                    1180px);
+        }
+    }
+}
+
+// --------------------------------------------------
+// Large phones
+// --------------------------------------------------
+
+@media (max-width: 600px) {
+    .header {
+        &__container {
+            width:
+                calc(100% - 28px);
+
+            gap: 14px;
+        }
+
+        &__brand {
+            gap: 8px;
+
+            &__crest {
+                width: 40px;
+                height: 40px;
+            }
+
+            &__text {
+                strong {
+                    font-size: 11px;
+
+                    letter-spacing: 1.2px;
+                }
+
+                small {
+                    font-size: 8px;
+                }
+            }
+        }
+
+        &__enter {
+            min-height: 37px;
+
+            padding:
+                0 11px;
+
+            white-space: nowrap;
+        }
+    }
+
+    .hero {
+        min-height: 790px;
+
+        &__moon {
+            top: 11%;
+        }
+
+        &__castle {
+            top: 18%;
+
+            height: 225px;
+        }
+
+        &__eyebrow {
+            font-size: 8px;
+
+            letter-spacing: 1.2px;
+        }
+
+        &__title {
+            margin-bottom: 20px;
+
+            font-size:
+                clamp(38px,
+                    11vw,
+                    52px);
+
+            line-height: 1;
+        }
+
+        &__description {
+            margin-bottom: 26px;
+
+            font-size: 13px;
+
+            line-height: 1.65;
+        }
+
+        &__actions {
+            gap: 10px;
+
+            margin-bottom: 31px;
+        }
+
+        &__button {
+            width: 100%;
+
+            min-height: 48px;
+        }
+
+        &__stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3,
+                    minmax(0, 1fr));
+
+            gap: 8px;
+
+            padding-top: 18px;
+        }
+
+        &__stat {
+            align-items: center;
+
+            text-align: center;
+
+            strong {
+                font-size: 16px;
+            }
+
+            span {
+                font-size: 7px;
+
+                line-height: 1.35;
+            }
+        }
+
+        &__scroll {
+            font-size: 8px;
+        }
+    }
+
+    .shows {
+        &__title {
+            font-size: 38px;
+        }
+
+        &__description {
+            font-size: 13px;
+        }
+
+        &__tabs {
+            padding: 5px;
+
+            box-shadow:
+                4px 4px 0 rgba(0, 0, 0, 0.22);
+
+            &__button {
+                min-height: 40px;
+            }
+        }
+    }
+
+    .realm-card {
+        &__scene {
+            height: 215px;
+        }
+
+        &__content {
+            padding:
+                20px 19px 22px;
+        }
+
+        h3 {
+            font-size: 20px;
+        }
+
+        p {
+            font-size: 12px;
+        }
+    }
+
+    .plans {
+        &__title {
+            font-size: 38px;
+        }
+
+        &__description {
+            font-size: 13px;
+        }
+    }
+
+    .pass-card {
+        padding:
+            27px 22px 24px;
+
+        &__top {
+            margin-bottom: 20px;
+        }
+
+        &__emblem {
+            width: 52px;
+            height: 52px;
+        }
+
+        &__name {
+            font-size: 29px;
+        }
+
+        &__price {
+            strong {
+                font-size: 35px;
+            }
+        }
+
+        &__features {
+            gap: 11px;
+        }
+    }
+
+    .adventure {
+        &__title {
+            font-size: 38px;
+        }
+
+        &__description {
+            font-size: 13px;
+        }
+    }
+
+    .adventure-feature {
+        min-height: auto;
+
+        &__visual {
+            min-height: 330px;
+        }
+
+        &__content {
+            padding:
+                36px 22px;
+        }
+
+        &__number {
+            margin-bottom: 16px;
+
+            font-size: 42px;
+        }
+
+        h3 {
+            font-size: 34px;
+        }
+
+        &__text {
+            margin-bottom: 26px;
+
+            font-size: 13px;
+        }
+
+        &__stats {
+            gap: 8px;
+
+            li {
+                padding:
+                    12px 8px;
+
+                strong {
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+
+    .stream-device {
+        &--desktop {
+            width: 68%;
+        }
+
+        &--tablet {
+            right: 4%;
+
+            width: 29%;
+        }
+    }
+
+    .offline-scene {
+        &__moon {
+            width: 65px;
+            height: 65px;
+        }
+
+        &__tree {
+            &--one {
+                left: 3%;
+            }
+
+            &--two {
+                right: 3%;
+            }
+        }
+    }
+
+    .offline-badge {
+        right: 14px;
+        bottom: 14px;
+
+        gap: 8px;
+
+        padding:
+            10px 11px;
+
+        &__arrow {
+            width: 28px;
+            height: 28px;
+
+            font-size: 15px;
+        }
+    }
+
+    .faq {
+        &__title {
+            font-size: 38px;
+        }
+
+        &__description {
+            font-size: 13px;
+        }
+
+        &__sidebar {
+            padding:
+                26px 20px;
+        }
+    }
+
+    .footer {
+        &__top {
+            gap: 25px;
+        }
+
+        &__navigation {
+            gap:
+                30px 18px;
+        }
+    }
+}
+
+// --------------------------------------------------
+// Small phones
+// --------------------------------------------------
+
+@media (max-width: 430px) {
+    .header {
+        &__container {
+            min-height: 62px;
+        }
+
+        &__brand {
+            &__crest {
+                width: 38px;
+                height: 38px;
+
+                font-size: 9px;
+            }
+
+            &__text {
+                display: none;
+            }
+        }
+
+        &__enter {
+            min-height: 34px;
+
+            font-size: 8px;
+
+            letter-spacing: 0.7px;
+        }
+    }
+
+    .hero {
+        min-height: 760px;
+
+        padding:
+            98px 18px 82px;
+
+        &__castle {
+            top: 16%;
+
+            width: 250px;
+            height: 205px;
+        }
+
+        &__moon {
+            top: 10%;
+            right: 7%;
+
+            width: 85px;
+        }
+
+        &__title {
+            font-size:
+                clamp(35px,
+                    11.5vw,
+                    46px);
+
+            letter-spacing: -1px;
+
+            span {
+                margin-top: 4px;
+            }
+        }
+
+        &__description {
+            font-size: 12px;
+        }
+
+        &__stats {
+            gap: 5px;
+        }
+
+        &__stat {
+            strong {
+                font-size: 15px;
+            }
+
+            span {
+                font-size: 6px;
+            }
+        }
+    }
+
+    .shows,
+    .plans,
+    .adventure,
+    .faq {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .shows {
+        &__tabs {
+            width:
+                calc(100vw - 32px);
+
+            margin-right: auto;
+            margin-left: auto;
+        }
+    }
+
+    .realm-card {
+        box-shadow:
+            5px 5px 0 rgba(0, 0, 0, 0.24);
+
+        &:hover {
+            transform: none;
+
+            box-shadow:
+                5px 5px 0 rgba(0, 0, 0, 0.24);
+        }
+    }
+
+    .pass-card {
+        &:hover {
+            transform: none;
+        }
+
+        &--knight {
+            &:hover {
+                transform: none;
+            }
+        }
+    }
+
+    .adventure-feature {
+        box-shadow:
+            5px 5px 0 rgba(0, 0, 0, 0.24);
+
+        &__visual {
+            min-height: 300px;
+        }
+
+        &__stats {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .stream-device {
+        &--desktop {
+            width: 72%;
+        }
+
+        &--tablet {
+            bottom: 9%;
+
+            width: 30%;
+        }
+    }
+
+    .offline-badge {
+        right: 10px;
+        bottom: 10px;
+
+        max-width:
+            calc(100% - 20px);
+
+        div {
+            small {
+                line-height: 1.3;
+            }
+        }
+    }
+
+    .device-card {
+        padding:
+            24px 20px;
+
+        p {
+            min-height: auto;
+        }
+    }
+
+    .faq {
+        &__book {
+            transform:
+                scale(0.92) rotate(-5deg);
+        }
+
+        &__questions {
+            &__item {
+                &__question {
+                    padding:
+                        20px 54px 20px 18px;
+
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+
+    .footer {
+        padding-top: 115px;
+
+        &__container {
+            width:
+                calc(100% - 32px);
+        }
+
+        &__brand {
+            &__crest {
+                width: 46px;
+                height: 46px;
+            }
+
+            &__text {
+                strong {
+                    font-size: 12px;
+                }
+            }
+        }
+
+        &__navigation {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+// --------------------------------------------------
+// Ultra-small devices
+// --------------------------------------------------
+
+@media (max-width: 350px) {
+    .hero {
+        &__title {
+            font-size: 34px;
+        }
+
+        &__eyebrow {
+            letter-spacing: 0.8px;
+        }
+    }
+
+    .shows {
+        &__title {
+            font-size: 34px;
+        }
+    }
+
+    .plans {
+        &__title {
+            font-size: 34px;
+        }
+    }
+
+    .adventure {
+        &__title {
+            font-size: 34px;
+        }
+    }
+
+    .faq {
+        &__title {
+            font-size: 34px;
+        }
+    }
+}
+
+// --------------------------------------------------
+// Reduced motion accessibility
+// --------------------------------------------------
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
