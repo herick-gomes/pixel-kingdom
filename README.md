@@ -215,13 +215,13 @@ This reduces animations and transitions for users who prefer limited motion.
 Clone the repository:
 
 ```bash
-git clone https://github.com/herick-gomes/clone_disneyplus.git
+git clone https://github.com/herick-gomes/pixel-kingdom.git
 ```
 
 Enter the project directory:
 
 ```bash
-cd clone_disneyplus
+cd pixel-kingdom
 ```
 
 Install the dependencies:

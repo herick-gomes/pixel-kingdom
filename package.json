@@ -9,7 +9,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/herick-gomes/clone_disneyplus.git"
+    "url": "git+https://github.com/herick-gomes/pixel-kingdom.git"
   },
   "keywords": [
     "frontend",
@@ -25,9 +25,9 @@
   "author": "Herick Gomes",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/herick-gomes/clone_disneyplus/issues"
+    "url": "https://github.com/herick-gomes/pixel-kingdom/issues"
   },
-  "homepage": "https://github.com/herick-gomes/clone_disneyplus#readme",
+  "homepage": "https://github.com/herick-gomes/pixel-kingdom#readme",
   "devDependencies": {
     "gulp-sass": "^5.1.0",
     "sass": "^1.93.2"
