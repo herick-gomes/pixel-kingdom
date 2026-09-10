@@ -6,6 +6,10 @@ Pixel Kingdom combines the structure of a modern streaming platform with an orig
 
 The project features handcrafted CSS scenery, responsive layouts, interactive content tabs, accessible accordions, fictional subscription plans and a complete fantasy-themed design system.
 
+## Live Demo
+
+**[Explore Pixel Kingdom](https://pixel-kingdom-gamma.vercel.app/)**
+
 ---
 
 ## About the Project
