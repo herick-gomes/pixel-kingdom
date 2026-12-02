@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    setupLanguage();
     setupHeader();
     setupTabs();
     setupFaq();
