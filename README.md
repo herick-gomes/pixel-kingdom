@@ -26,6 +26,8 @@ The original course version is preserved separately in the `course-final` branch
 
 ## Features
 
+- Persistent EN-US (default), PT-BR and ES language selection, including fictional realm names, pricing labels, FAQ and accessible navigation. Fictional USD prices retain their original currency.
+
 - Original fantasy streaming interface
 - Responsive design for desktop, tablet and mobile
 - Handcrafted pixel-style scenes built with CSS

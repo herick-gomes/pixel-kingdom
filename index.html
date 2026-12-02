@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 
 <head>
     <meta charset="UTF-8">
@@ -45,6 +45,15 @@
                     Guild FAQ
                 </a>
             </nav>
+
+            <label class="header__language">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+                <select id="realm-language" aria-label="Language / Idioma">
+                    <option value="en-US">EN-US</option>
+                    <option value="pt-BR">PT-BR</option>
+                    <option value="es">ES</option>
+                </select>
+            </label>
 
             <a href="#passes" class="header__enter">
                 Enter Realm
@@ -1342,6 +1351,7 @@
         </div>
     </footer>
 
+    <script src="./src/i18n.js"></script>
     <script src="./src/main.js"></script>
 </body>
 

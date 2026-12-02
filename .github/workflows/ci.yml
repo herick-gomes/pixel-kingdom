@@ -1,0 +1,28 @@
+name: Pixel Kingdom checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build-and-browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: node --test tests/i18n.test.cjs
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Browser validation
+        run: |
+          python3 -m http.server 5500 --bind 127.0.0.1 > /tmp/pixel-http.log 2>&1 &
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:5500/ > /dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser.cjs
