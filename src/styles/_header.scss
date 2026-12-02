@@ -227,3 +227,36 @@
         }
     }
 }
+
+// Language control uses the original royal-gold header palette.
+.header {
+    &__container { gap: clamp(10px, 1.7vw, 22px); }
+    &__language {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 7px;
+        border: 1px solid variaveis.$kingdomBorderSoft;
+        color: variaveis.$kingdomGoldSoft;
+        background: rgba(8, 11, 24, .85);
+        flex-shrink: 0;
+        font-size: 11px;
+        select {
+            background: #080b18;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+    }
+    &__enter { white-space: nowrap; }
+    @media (max-width: 1050px) {
+        &__navigation { display: none; }
+        &__language { margin-left: auto; }
+    }
+    @media (max-width: 520px) {
+        &__container { gap: 8px; }
+        &__language { padding: 5px; gap: 2px; font-size: 10px; }
+        &__enter { padding: 0 8px; }
+    }
+}
