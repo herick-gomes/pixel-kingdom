@@ -39,6 +39,34 @@ const assert = require('node:assert/strict');
                 assert.ok(metrics.headerWidth <= metrics.headerClient + 1, JSON.stringify({ width, language, metrics }));
             }
         }
+        await selector.selectOption('en-US');
+        await page.locator('[data-footer-tab="legends"]').click();
+        assert.equal(await page.locator('[data-tab-button="legends"]').getAttribute('aria-selected'), 'true');
+        await page.locator('[data-tab-button="legends"]').focus();
+        await page.keyboard.press('Home');
+        assert.equal(await page.locator('[data-tab-button="featured"]').getAttribute('aria-selected'), 'true');
+        const world = page.locator('[data-tab-id="featured"] [data-preview-world]').first();
+        await world.click();
+        assert.ok(await page.locator('#preview-dialog').isVisible());
+        assert.equal(await page.locator('#preview-title').innerText(), 'Emerald Hollow');
+        await page.keyboard.press('Escape');
+        assert.ok(!(await page.locator('#preview-dialog').isVisible()));
+        assert.equal(await world.evaluate(el => el === document.activeElement), true);
+        for (const language of ['en-US', 'pt-BR', 'es']) {
+            await selector.selectOption(language);
+            const pass = page.locator('#pass-knight [data-preview-pass]');
+            await pass.click();
+            assert.ok(await page.locator('#preview-dialog').isVisible());
+            assert.match(await page.locator('#preview-price').innerText(), /12\.99/);
+            assert.match(await page.locator('.preview-dialog__note').innerText(), /fictional showcase|demonstração fictícia|demostración ficticia/);
+            const fits = await page.locator('#preview-dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1);
+            assert.ok(fits, 'Preview fits small viewport: ' + language);
+            await page.locator('.preview-dialog__close').click();
+            await page.locator('#preview-dialog').waitFor({ state: 'hidden' });
+        }
+        for (const href of await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute('href')))) {
+            assert.ok(await page.locator(href).count(), 'Missing anchor target: ' + href);
+        }
         assert.deepEqual(errors, []);
         console.log('Pixel Kingdom language, tabs, FAQ, persistence and responsive checks passed.');
     } finally { await browser.close(); }
