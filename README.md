@@ -1,5 +1,7 @@
 # Pixel Kingdom
 
+[![Pixel Kingdom checks](https://github.com/herick-gomes/pixel-kingdom/actions/workflows/ci.yml/badge.svg)](https://github.com/herick-gomes/pixel-kingdom/actions/workflows/ci.yml)
+
 A fantasy streaming landing page inspired by the visual language of classic 16-bit adventures.
 
 Pixel Kingdom combines the structure of a modern streaming platform with an original retro-fantasy interface built with HTML, SCSS and JavaScript.
@@ -85,7 +87,7 @@ Three fictional membership tiers demonstrate pricing-card design, visual hierarc
 
 The Knight tier is presented as the featured option.
 
-These plans are part of the interface concept only. No real subscription or payment is processed.
+Plan and realm buttons open accessible, translated previews with explicit fictional-product notices. Footer links navigate to the selected category or pricing card. These plans are part of the interface concept only. No real subscription or payment is processed.
 
 ### Adventure Everywhere
 
@@ -306,6 +308,10 @@ Most decorative elements are generated directly with HTML and CSS, helping keep 
 
 ---
 
+## Automated checks
+
+GitHub Actions builds the SCSS and runs translation coverage plus Playwright browser tests for tab navigation, FAQ, preview dialogs, and multilingual responsiveness. The browser tests use the actual compiled page, not a mockup.
+
 ## Accessibility
 
 Accessibility improvements were added during the redesign.
@@ -378,7 +384,7 @@ No real subscriptions, payments, video streaming or media downloads are provided
 
 **Herick Gomes**
 
-Front-End Developer focused on building responsive and interactive web experiences with JavaScript, TypeScript and React.
+Full-Stack Developer — this project demonstrates vanilla JavaScript, responsive design and SCSS.
 
 GitHub:
 
