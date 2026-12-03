@@ -1,5 +1,8 @@
 // Original English text remains in the HTML for progressive enhancement.
 const pixelMessages = {
+  "PORTFOLIO PREVIEW": ["PRÉVIA DO PORTFÓLIO", "VISTA PREVIA DEL PORTAFOLIO"],
+  "This is a fictional showcase. No subscription, payment or video playback is provided.": ["Esta é uma demonstração fictícia. Não há assinatura, pagamento ou reprodução de vídeo.", "Esta es una demostración ficticia. No incluye suscripciones, pagos ni reproducción de vídeo."],
+  "Back to the realm": ["Voltar ao reino", "Volver al reino"],
   "Pixel Kingdom | Enter the Adventure": [
     "Pixel Kingdom | Entre na aventura",
     "Pixel Kingdom | Entra en la aventura"

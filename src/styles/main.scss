@@ -206,3 +206,48 @@ button {
         }
     }
 }
+
+// Interactive portfolio previews retain the existing fantasy palette.
+.realm-card__action {
+    width: 100%;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.pass-card[id] { scroll-margin-top: 100px; }
+
+.preview-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    overflow: auto;
+    padding: 28px;
+    border: 1px solid variaveis.$kingdomGold;
+    background: #10172a;
+    color: variaveis.$kingdomCream;
+    box-shadow: 8px 8px 0 rgba(0, 0, 0, .45);
+
+    &::backdrop { background: rgba(4, 7, 15, .82); }
+
+    &__eyebrow { color: variaveis.$kingdomGoldSoft; font-size: 11px; letter-spacing: 1px; }
+    h2 { margin: 14px 0; font-size: clamp(23px, 6vw, 32px); overflow-wrap: anywhere; }
+    p { line-height: 1.6; }
+    #preview-price { margin-top: 12px; color: variaveis.$kingdomGoldSoft; font-weight: 700; }
+    &__note { margin: 18px 0; color: variaveis.$kingdomMuted; font-size: 13px; }
+    &__close {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px;
+        background: variaveis.$kingdomGold;
+        color: variaveis.$kingdomNight;
+        font-weight: 700;
+        cursor: pointer;
+    }
+}
+
+@media (max-width: 430px) {
+    .preview-dialog { padding: 20px; }
+}

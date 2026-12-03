@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupHeader();
     setupTabs();
     setupFaq();
+    setupPreviews();
 });
 
 function setupHeader() {
@@ -118,6 +119,13 @@ function setupTabs() {
                 );
             }
         );
+    });
+
+    document.querySelectorAll('[data-footer-tab]').forEach(link => {
+        link.addEventListener('click', () => {
+            const button = buttons.find(item => item.dataset.tabButton === link.dataset.footerTab);
+            if (button) activateTab(button, buttons, panels);
+        });
     });
 
     panels.forEach((panel) => {
@@ -355,4 +363,29 @@ function toggleFaqItem(
     );
 
     currentAnswer.hidden = false;
+}
+
+function setupPreviews() {
+    const dialog = document.querySelector('#preview-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    const title = dialog.querySelector('#preview-title');
+    const description = dialog.querySelector('#preview-description');
+    const price = dialog.querySelector('#preview-price');
+    let opener;
+
+    document.querySelectorAll('[data-preview-world], [data-preview-pass]').forEach(button => {
+        button.addEventListener('click', () => {
+            const card = button.closest('article');
+            if (!card) return;
+            const isPass = button.hasAttribute('data-preview-pass');
+            title.textContent = card.querySelector('h3').textContent.trim();
+            description.textContent = card.querySelector(isPass ? '.pass-card__tagline' : '.realm-card__content p').textContent.trim().replace(/\s+/g, ' ');
+            price.hidden = !isPass;
+            price.textContent = isPass ? card.querySelector('.pass-card__price').innerText.trim().replace(/\s+/g, ' ') : '';
+            opener = button;
+            dialog.showModal();
+        });
+    });
+    dialog.addEventListener('close', () => opener?.focus());
 }
